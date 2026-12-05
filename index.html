@@ -10,9 +10,10 @@
       --cyan: #00f5ff;
       --magenta: #ff1e8e;
       --violet: #9d4edd;
+      --gold: #ffb703;
       --text-main: #f4f7ff;
       --text-dim: #8b95b5;
-      --panel-bg: rgba(9, 11, 24, 0.82);
+      --panel-bg: rgba(9, 11, 24, 0.84);
       --panel-border: rgba(0, 245, 255, 0.32);
     }
 
@@ -70,7 +71,7 @@
       padding: 8px 14px;
       backdrop-filter: blur(8px);
       box-shadow: 0 0 18px rgba(0, 245, 255, 0.12);
-      min-width: 88px;
+      min-width: 84px;
     }
 
     .stat-card.combo-card {
@@ -84,6 +85,41 @@
       box-shadow: 0 0 24px rgba(255, 30, 142, 0.45);
     }
 
+    .stat-card.level-card {
+      min-width: 150px;
+      border-color: rgba(157, 78, 221, 0.48);
+    }
+
+    .stat-card.level-card.hidden {
+      display: none;
+    }
+
+    .combo-bar-track {
+      margin-top: 5px;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .combo-bar-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--magenta), var(--cyan));
+      box-shadow: 0 0 8px var(--magenta);
+      transition: width 0.08s linear;
+    }
+
+    .level-bar-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      transition: width 0.1s linear;
+    }
+
     .stat-label {
       font-size: 10px;
       font-weight: 700;
@@ -94,7 +130,7 @@
     }
 
     .stat-value {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
       line-height: 1.1;
       font-variant-numeric: tabular-nums;
@@ -107,8 +143,10 @@
       text-shadow: 0 0 10px rgba(255, 30, 142, 0.6);
     }
 
-    .high-card .stat-value {
+    .high-card .stat-value,
+    .level-card .stat-value {
       color: #ffffff;
+      font-size: 17px;
       text-shadow: 0 0 10px rgba(157, 78, 221, 0.65);
     }
 
@@ -125,8 +163,8 @@
       color: var(--text-main);
       border-radius: 10px;
       height: 40px;
-      padding: 0 14px;
-      font-size: 13px;
+      padding: 0 12px;
+      font-size: 12.5px;
       font-weight: 700;
       letter-spacing: 0.04em;
       cursor: pointer;
@@ -157,8 +195,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      background: radial-gradient(circle at center, rgba(12, 10, 28, 0.58) 0%, rgba(4, 4, 10, 0.85) 100%);
+      padding: 16px;
+      background: radial-gradient(circle at center, rgba(12, 10, 28, 0.6) 0%, rgba(4, 4, 10, 0.88) 100%);
       z-index: 20;
       transition: opacity 0.22s ease;
     }
@@ -170,19 +208,21 @@
 
     .modal {
       width: 100%;
-      max-width: 400px;
-      background: rgba(10, 12, 26, 0.92);
+      max-width: 470px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: rgba(10, 12, 26, 0.94);
       border: 1px solid rgba(0, 245, 255, 0.4);
       border-radius: 20px;
-      padding: 28px 26px;
+      padding: 24px 22px;
       text-align: center;
       box-shadow: 0 0 42px rgba(0, 245, 255, 0.18), 0 0 80px rgba(255, 30, 142, 0.12);
       backdrop-filter: blur(12px);
     }
 
     .title {
-      margin: 0 0 8px;
-      font-size: 34px;
+      margin: 0 0 6px;
+      font-size: 32px;
       font-weight: 900;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -193,16 +233,127 @@
     }
 
     .subtitle {
-      margin: 0 0 22px;
-      font-size: 14px;
-      line-height: 1.5;
+      margin: 0 0 14px;
+      font-size: 13px;
+      line-height: 1.45;
       color: var(--text-dim);
+    }
+
+    .mode-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 4px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+    }
+
+    .mode-tab {
+      padding: 9px 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mode-tab.active {
+      background: rgba(0, 245, 255, 0.16);
+      color: var(--cyan);
+      box-shadow: inset 0 0 0 1px rgba(0, 245, 255, 0.45);
+    }
+
+    .level-select-wrap {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .level-select-wrap.hidden {
+      display: none;
+    }
+
+    .level-select-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 172px;
+      overflow-y: auto;
+      padding: 4px;
+      background: rgba(4, 6, 14, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+    }
+
+    .level-cell {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 6px 4px;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: border-color 0.12s ease, background 0.12s ease, transform 0.1s ease;
+    }
+
+    .level-cell:hover:not(.locked) {
+      border-color: var(--cyan);
+      background: rgba(0, 245, 255, 0.12);
+    }
+
+    .level-cell.selected {
+      border-color: var(--cyan);
+      background: rgba(0, 245, 255, 0.22);
+      box-shadow: 0 0 12px rgba(0, 245, 255, 0.32);
+    }
+
+    .level-cell.locked {
+      opacity: 0.36;
+      cursor: not-allowed;
+    }
+
+    .level-num {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .level-stars {
+      font-size: 9px;
+      letter-spacing: 1px;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .level-stars.empty {
+      color: rgba(255, 255, 255, 0.22);
     }
 
     .controls-pill {
       display: inline-block;
-      margin-bottom: 22px;
-      padding: 8px 14px;
+      margin-bottom: 14px;
+      padding: 7px 14px;
       border-radius: 999px;
       background: rgba(0, 245, 255, 0.08);
       border: 1px solid rgba(0, 245, 255, 0.25);
@@ -211,11 +362,83 @@
       color: var(--cyan);
     }
 
+    .theme-picker {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .theme-picker-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 7px;
+      text-align: center;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .theme-btn:hover:not(.locked) {
+      border-color: rgba(0, 245, 255, 0.6);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .theme-btn.selected {
+      border-color: var(--cyan);
+      background: rgba(0, 245, 255, 0.12);
+      box-shadow: 0 0 14px rgba(0, 245, 255, 0.22);
+    }
+
+    .theme-btn.locked {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .theme-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .theme-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      min-width: 0;
+    }
+
+    .theme-sub {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-dim);
+    }
+
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 16px;
     }
 
     .summary-item {
@@ -239,9 +462,17 @@
       color: #ffffff;
     }
 
+    .victory-stars {
+      font-size: 34px;
+      letter-spacing: 6px;
+      color: var(--gold);
+      text-shadow: 0 0 18px rgba(255, 183, 3, 0.65);
+      margin-bottom: 12px;
+    }
+
     .record-badge {
       display: inline-block;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       padding: 4px 12px;
       border-radius: 999px;
       background: rgba(255, 30, 142, 0.16);
@@ -258,12 +489,17 @@
       display: none;
     }
 
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
     .btn-primary {
       width: 100%;
-      padding: 14px 20px;
+      padding: 13px 18px;
       border: none;
       border-radius: 12px;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -283,10 +519,64 @@
       transform: scale(0.98);
     }
 
+    .btn-secondary {
+      padding: 13px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 245, 255, 0.12);
+    }
+
     .hint-footer {
-      margin-top: 12px;
-      font-size: 12px;
+      margin-top: 10px;
+      font-size: 11.5px;
       color: var(--text-dim);
+    }
+
+    .save-bar {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .save-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-main);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-mini:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 245, 255, 0.12);
     }
 
     @media (max-width: 560px) {
@@ -295,15 +585,18 @@
       }
       .stat-card {
         padding: 6px 10px;
-        min-width: 70px;
+        min-width: 68px;
       }
       .stat-value {
-        font-size: 18px;
+        font-size: 17px;
       }
       .btn-icon {
         height: 36px;
         padding: 0 10px;
         font-size: 12px;
+      }
+      .level-grid {
+        grid-template-columns: repeat(4, 1fr);
       }
     }
   </style>
@@ -320,13 +613,27 @@
       <div class="stat-card combo-card" id="comboCard">
         <div class="stat-label">Combo</div>
         <div class="stat-value" id="comboVal">x1</div>
+        <div class="combo-bar-track">
+          <div class="combo-bar-fill" id="comboBarFill"></div>
+        </div>
       </div>
       <div class="stat-card high-card">
         <div class="stat-label">Best</div>
         <div class="stat-value" id="highScoreVal">0</div>
       </div>
+      <div class="stat-card level-card hidden" id="levelCard">
+        <div class="stat-label" id="levelBiomeLabel">Level 1</div>
+        <div class="stat-value" id="levelDistVal">0 / 800m</div>
+        <div class="combo-bar-track">
+          <div class="level-bar-fill" id="levelBarFill"></div>
+        </div>
+      </div>
     </div>
     <div class="hud-actions">
+      <button class="btn-icon" id="menuBtn" type="button" aria-label="Open menu">
+        <span>☰</span>
+        <span>Menu</span>
+      </button>
       <button class="btn-icon" id="muteBtn" type="button" aria-label="Toggle sound">
         <span id="muteIcon">🔊</span>
         <span id="muteText">Sound</span>
@@ -341,10 +648,38 @@
   <div class="overlay" id="startOverlay">
     <div class="modal">
       <h1 class="title">Neon Rider</h1>
-      <p class="subtitle">Launch off glowing ramps, nail 360° mid-air flips, and land upright for combo boosts.</p>
+      <p class="subtitle">Carve smooth neon ramps, stick Perfect Landings, and conquer the 100-level campaign.</p>
+
+      <div class="mode-toggle">
+        <button class="mode-tab active" id="modeEndlessBtn" type="button">Endless Mode</button>
+        <button class="mode-tab" id="modeCampaignBtn" type="button">Levels (1–100)</button>
+      </div>
+
+      <div class="level-select-wrap hidden" id="levelSelectWrap">
+        <div class="level-select-header">
+          <span>Select Level</span>
+          <span id="campaignSummaryText">Unlocked: 1 / 100</span>
+        </div>
+        <div class="level-grid" id="levelGrid"></div>
+      </div>
+
       <div class="controls-pill">Hold Click / Touch / Spacebar to Drive &amp; Flip</div>
+
+      <div class="theme-picker">
+        <div class="theme-picker-label">Bike Colorway</div>
+        <div class="theme-grid" id="startThemeGrid"></div>
+      </div>
+
       <button class="btn-primary" id="startBtn" type="button">Start Ride</button>
-      <div class="hint-footer">Land upside-down or miss a gap and it's game over.</div>
+      <div class="hint-footer" id="startModeHint">Endless procedural track with increasing speed and stunts.</div>
+      <div class="save-bar">
+        <span id="saveStatusText">Progress auto-saved on device</span>
+        <div class="save-actions">
+          <button class="btn-mini" id="exportSaveBtn" type="button">Export</button>
+          <button class="btn-mini" id="importSaveBtn" type="button">Import</button>
+          <input type="file" id="importSaveInput" accept=".json,application/json" style="display:none" />
+        </div>
+      </div>
     </div>
   </div>
 
@@ -371,8 +706,39 @@
           <div class="val" id="finalComboVal">x1</div>
         </div>
       </div>
-      <button class="btn-primary" id="playAgainBtn" type="button">Instant Restart</button>
+      <div class="theme-picker">
+        <div class="theme-picker-label">Bike Colorway</div>
+        <div class="theme-grid" id="overThemeGrid"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-secondary" id="overMenuBtn" type="button">Menu</button>
+        <button class="btn-secondary" id="fullRestartBtn" type="button">Restart</button>
+        <button class="btn-primary" id="playAgainBtn" type="button">Instant Restart</button>
+      </div>
       <div class="hint-footer">Press Spacebar or R to ride again</div>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="levelCompleteOverlay">
+    <div class="modal">
+      <div class="record-badge" id="levelClearedBadge">Level 1 Cleared!</div>
+      <h1 class="title" style="font-size: 28px;">Finish Reached</h1>
+      <div class="victory-stars" id="victoryStars">★★★</div>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <div class="label">Level Score</div>
+          <div class="val" id="winScoreVal">0</div>
+        </div>
+        <div class="summary-item">
+          <div class="label">Flips Landed</div>
+          <div class="val" id="winFlipsVal">0</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-secondary" id="winLevelsBtn" type="button">Levels</button>
+        <button class="btn-secondary" id="winReplayBtn" type="button">Replay</button>
+        <button class="btn-primary" id="nextLevelBtn" type="button">Next Level</button>
+      </div>
     </div>
   </div>
 
@@ -384,15 +750,35 @@
       const scoreValEl = document.getElementById("scoreVal");
       const comboValEl = document.getElementById("comboVal");
       const comboCardEl = document.getElementById("comboCard");
+      const comboBarFillEl = document.getElementById("comboBarFill");
       const highScoreValEl = document.getElementById("highScoreVal");
+      const levelCardEl = document.getElementById("levelCard");
+      const levelBiomeLabelEl = document.getElementById("levelBiomeLabel");
+      const levelDistValEl = document.getElementById("levelDistVal");
+      const levelBarFillEl = document.getElementById("levelBarFill");
+
+      const menuBtn = document.getElementById("menuBtn");
       const muteBtn = document.getElementById("muteBtn");
       const muteIconEl = document.getElementById("muteIcon");
       const muteTextEl = document.getElementById("muteText");
       const restartBtn = document.getElementById("restartBtn");
 
       const startOverlay = document.getElementById("startOverlay");
+      const modeEndlessBtn = document.getElementById("modeEndlessBtn");
+      const modeCampaignBtn = document.getElementById("modeCampaignBtn");
+      const levelSelectWrap = document.getElementById("levelSelectWrap");
+      const levelGridEl = document.getElementById("levelGrid");
+      const campaignSummaryTextEl = document.getElementById("campaignSummaryText");
+      const startModeHintEl = document.getElementById("startModeHint");
       const startBtn = document.getElementById("startBtn");
+      const saveStatusTextEl = document.getElementById("saveStatusText");
+      const exportSaveBtn = document.getElementById("exportSaveBtn");
+      const importSaveBtn = document.getElementById("importSaveBtn");
+      const importSaveInput = document.getElementById("importSaveInput");
+
       const gameOverOverlay = document.getElementById("gameOverOverlay");
+      const overMenuBtn = document.getElementById("overMenuBtn");
+      const fullRestartBtn = document.getElementById("fullRestartBtn");
       const playAgainBtn = document.getElementById("playAgainBtn");
       const finalScoreValEl = document.getElementById("finalScoreVal");
       const finalBestValEl = document.getElementById("finalBestVal");
@@ -401,7 +787,31 @@
       const newRecordBadgeEl = document.getElementById("newRecordBadge");
       const crashReasonEl = document.getElementById("crashReason");
 
+      const levelCompleteOverlay = document.getElementById("levelCompleteOverlay");
+      const levelClearedBadgeEl = document.getElementById("levelClearedBadge");
+      const victoryStarsEl = document.getElementById("victoryStars");
+      const winScoreValEl = document.getElementById("winScoreVal");
+      const winFlipsValEl = document.getElementById("winFlipsVal");
+      const winLevelsBtn = document.getElementById("winLevelsBtn");
+      const winReplayBtn = document.getElementById("winReplayBtn");
+      const nextLevelBtn = document.getElementById("nextLevelBtn");
+
+      const startThemeGridEl = document.getElementById("startThemeGrid");
+      const overThemeGridEl = document.getElementById("overThemeGrid");
+
       const STORAGE_KEY = "neon_rider_high_score_v1";
+      const THEME_STORAGE_KEY = "neon_rider_theme_v1";
+      const CAMPAIGN_STORAGE_KEY = "neon_rider_campaign_v1";
+      const MUTE_STORAGE_KEY = "neon_rider_muted_v1";
+      const IDB_NAME = "NeonRiderDeviceDB";
+      const IDB_STORE = "progress";
+
+      const BIKE_THEMES = [
+        { id: "cyber", name: "Cyber Cyan", trim: "#00f5ff", wheel: "#ff1e8e", boost: "#ff1e8e", unlockScore: 0 },
+        { id: "lime", name: "Laser Lime", trim: "#39ff14", wheel: "#00e5ff", boost: "#00e5ff", unlockScore: 500 },
+        { id: "solar", name: "Solar Gold", trim: "#ffb703", wheel: "#ff006e", boost: "#ff006e", unlockScore: 1500 },
+        { id: "ultra", name: "Ultraviolet", trim: "#c77dff", wheel: "#ffffff", boost: "#00f5ff", unlockScore: 3000 }
+      ];
 
       function loadHighScore() {
         try {
@@ -415,20 +825,251 @@
       function saveHighScore(val) {
         try {
           localStorage.setItem(STORAGE_KEY, String(val));
+        } catch {}
+        syncProgressToDeviceDB();
+      }
+
+      function loadThemeId() {
+        try {
+          return localStorage.getItem(THEME_STORAGE_KEY) || "cyber";
         } catch {
-          // Ignore storage errors in restricted environments
+          return "cyber";
         }
       }
 
-      // --- Web Audio API Synthesizer ---
+      function saveThemeId(id) {
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, id);
+        } catch {}
+        syncProgressToDeviceDB();
+      }
+
+      function loadCampaign() {
+        try {
+          const raw = localStorage.getItem(CAMPAIGN_STORAGE_KEY);
+          if (!raw) return { unlockedLevel: 1, stars: {} };
+          const parsed = JSON.parse(raw);
+          return {
+            unlockedLevel: Math.max(1, Math.min(100, parseInt(parsed.unlockedLevel || "1", 10))),
+            stars: parsed.stars && typeof parsed.stars === "object" ? parsed.stars : {}
+          };
+        } catch {
+          return { unlockedLevel: 1, stars: {} };
+        }
+      }
+
+      function saveCampaign(data) {
+        try {
+          localStorage.setItem(CAMPAIGN_STORAGE_KEY, JSON.stringify(data));
+        } catch {}
+        syncProgressToDeviceDB();
+      }
+
+      function loadMutedPref() {
+        try {
+          return localStorage.getItem(MUTE_STORAGE_KEY) === "1";
+        } catch {
+          return false;
+        }
+      }
+
+      function saveMutedPref(muted) {
+        try {
+          localStorage.setItem(MUTE_STORAGE_KEY, muted ? "1" : "0");
+        } catch {}
+        syncProgressToDeviceDB();
+      }
+
+      function buildSavePayload() {
+        return {
+          version: 1,
+          highScore: state.highScore,
+          selectedThemeId: state.selectedThemeId,
+          campaign: state.campaign,
+          muted: audio.muted,
+          savedAt: new Date().toISOString()
+        };
+      }
+
+      function applySavePayload(data) {
+        if (!data || typeof data !== "object") return false;
+        if (Number.isFinite(data.highScore) && data.highScore > state.highScore) {
+          state.highScore = Math.floor(data.highScore);
+          saveHighScore(state.highScore);
+        }
+        if (typeof data.selectedThemeId === "string" && BIKE_THEMES.some((t) => t.id === data.selectedThemeId)) {
+          state.selectedThemeId = data.selectedThemeId;
+          try { localStorage.setItem(THEME_STORAGE_KEY, state.selectedThemeId); } catch {}
+        }
+        if (data.campaign && typeof data.campaign === "object") {
+          const unlocked = Math.max(1, Math.min(100, parseInt(data.campaign.unlockedLevel || "1", 10)));
+          if (unlocked > state.campaign.unlockedLevel) {
+            state.campaign.unlockedLevel = unlocked;
+          }
+          if (data.campaign.stars && typeof data.campaign.stars === "object") {
+            Object.keys(data.campaign.stars).forEach((k) => {
+              const sVal = Math.max(0, Math.min(3, parseInt(data.campaign.stars[k] || "0", 10)));
+              state.campaign.stars[k] = Math.max(state.campaign.stars[k] || 0, sVal);
+            });
+          }
+          try { localStorage.setItem(CAMPAIGN_STORAGE_KEY, JSON.stringify(state.campaign)); } catch {}
+        }
+        if (typeof data.muted === "boolean") {
+          audio.setMuted(data.muted);
+          muteBtn.classList.toggle("muted", data.muted);
+          muteIconEl.textContent = data.muted ? "🔇" : "🔊";
+          muteTextEl.textContent = data.muted ? "Muted" : "Sound";
+        }
+        updateHUD();
+        renderThemePickers();
+        if (state.mode === "campaign") renderLevelGrid();
+        return true;
+      }
+
+      function openDeviceDB() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) return reject(new Error("No IndexedDB"));
+          try {
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) {
+                db.createObjectStore(IDB_STORE);
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function syncProgressToDeviceDB() {
+        if (typeof state === "undefined") return;
+        const payload = buildSavePayload();
+        openDeviceDB()
+          .then((db) => {
+            const tx = db.transaction(IDB_STORE, "readwrite");
+            tx.objectStore(IDB_STORE).put(payload, "save_v1");
+            tx.oncomplete = () => {
+              if (saveStatusTextEl) saveStatusTextEl.textContent = "Saved on device";
+            };
+          })
+          .catch(() => {});
+      }
+
+      function hydrateFromDeviceDB() {
+        openDeviceDB()
+          .then((db) => {
+            const tx = db.transaction(IDB_STORE, "readonly");
+            const req = tx.objectStore(IDB_STORE).get("save_v1");
+            req.onsuccess = () => {
+              if (req.result) {
+                applySavePayload(req.result);
+              }
+            };
+          })
+          .catch(() => {});
+      }
+
+      // Deterministic PRNG (Mulberry32)
+      function createRng(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      // Evolving Neon Biomes (every 20 levels)
+      function getBiomeForLevel(levelNum) {
+        if (levelNum <= 20) {
+          return {
+            name: "Cyber Grid",
+            primary: "#00f5ff",
+            secondary: "#ff1e8e",
+            bgTop: "#05050b",
+            bgMid: "#0b0720",
+            bgBot: "#16092c",
+            sunTop: "rgba(255, 30, 142, 0.24)",
+            mountainStroke: "rgba(157, 78, 221, 0.2)",
+            rainbow: false
+          };
+        }
+        if (levelNum <= 40) {
+          return {
+            name: "Solar Crimson",
+            primary: "#ffb703",
+            secondary: "#ff2a54",
+            bgTop: "#0c0408",
+            bgMid: "#1a0710",
+            bgBot: "#2a0a14",
+            sunTop: "rgba(255, 183, 3, 0.26)",
+            mountainStroke: "rgba(255, 42, 84, 0.22)",
+            rainbow: false
+          };
+        }
+        if (levelNum <= 60) {
+          return {
+            name: "Toxic Volt",
+            primary: "#2aff6d",
+            secondary: "#9d4edd",
+            bgTop: "#040c08",
+            bgMid: "#071812",
+            bgBot: "#140828",
+            sunTop: "rgba(42, 255, 109, 0.22)",
+            mountainStroke: "rgba(157, 78, 221, 0.24)",
+            rainbow: false
+          };
+        }
+        if (levelNum <= 80) {
+          return {
+            name: "Arctic Cobalt",
+            primary: "#e8f7ff",
+            secondary: "#2d7dff",
+            bgTop: "#030712",
+            bgMid: "#071126",
+            bgBot: "#0c1d42",
+            sunTop: "rgba(45, 125, 255, 0.26)",
+            mountainStroke: "rgba(232, 247, 255, 0.2)",
+            rainbow: false
+          };
+        }
+        return {
+          name: "Overdrive",
+          primary: "#ffffff",
+          secondary: "#ff00ff",
+          bgTop: "#090412",
+          bgMid: "#140724",
+          bgBot: "#220a36",
+          sunTop: "rgba(255, 255, 255, 0.25)",
+          mountainStroke: "rgba(0, 245, 255, 0.25)",
+          rainbow: true
+        };
+      }
+
+      // --- Web Audio API Synthesizer (Compressor + Drums + Synth Bass/Arp + Turbine Engine) ---
       class NeonAudio {
         constructor() {
           this.ctx = null;
           this.muted = false;
+          this.masterComp = null;
+          this.masterGain = null;
           this.engineOsc = null;
           this.engineSub = null;
           this.engineFilter = null;
           this.engineGain = null;
+          this.bassFilter = null;
+          this.musicGain = null;
+          this.musicTimer = null;
+          this.musicStep = 0;
+          this.noiseBuffer = null;
+          this.activeCombo = 1;
+          this.isPlaying = false;
           this.initialized = false;
         }
 
@@ -443,33 +1084,145 @@
           if (!AudioCtx) return;
           try {
             this.ctx = new AudioCtx();
+
+            // Master compressor + gain to keep mix punchy and clip-free
+            this.masterComp = this.ctx.createDynamicsCompressor();
+            this.masterComp.threshold.value = -16;
+            this.masterComp.knee.value = 18;
+            this.masterComp.ratio.value = 4;
+            this.masterComp.attack.value = 0.005;
+            this.masterComp.release.value = 0.15;
+
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.value = 0.85;
+            this.masterComp.connect(this.masterGain);
+            this.masterGain.connect(this.ctx.destination);
+
+            // Reusable noise buffer for snare & crash
+            const len = Math.floor(this.ctx.sampleRate * 0.5);
+            this.noiseBuffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+            const nd = this.noiseBuffer.getChannelData(0);
+            for (let i = 0; i < len; i++) nd[i] = Math.random() * 2 - 1;
+
+            // Smooth futuristic turbine engine
             this.engineOsc = this.ctx.createOscillator();
             this.engineSub = this.ctx.createOscillator();
             this.engineFilter = this.ctx.createBiquadFilter();
             this.engineGain = this.ctx.createGain();
 
-            this.engineOsc.type = "sawtooth";
-            this.engineSub.type = "triangle";
-            this.engineOsc.frequency.value = 65;
-            this.engineSub.frequency.value = 32.5;
+            this.engineOsc.type = "triangle";
+            this.engineSub.type = "sine";
+            this.engineOsc.frequency.value = 72;
+            this.engineSub.frequency.value = 36;
 
             this.engineFilter.type = "lowpass";
-            this.engineFilter.frequency.value = 260;
-            this.engineFilter.Q.value = 3;
-
+            this.engineFilter.frequency.value = 280;
+            this.engineFilter.Q.value = 2.2;
             this.engineGain.gain.value = 0;
 
             this.engineOsc.connect(this.engineFilter);
             this.engineSub.connect(this.engineFilter);
             this.engineFilter.connect(this.engineGain);
-            this.engineGain.connect(this.ctx.destination);
-
+            this.engineGain.connect(this.masterComp);
             this.engineOsc.start();
             this.engineSub.start();
+
+            // Synthwave music bus
+            this.bassFilter = this.ctx.createBiquadFilter();
+            this.bassFilter.type = "lowpass";
+            this.bassFilter.frequency.value = 380;
+            this.bassFilter.Q.value = 3.2;
+
+            this.musicGain = this.ctx.createGain();
+            this.musicGain.gain.value = 0.14;
+            this.bassFilter.connect(this.musicGain);
+            this.musicGain.connect(this.masterComp);
+
             this.initialized = true;
+            this.startMusicLoop();
           } catch {
             this.initialized = false;
           }
+        }
+
+        triggerKick(now) {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(125, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.11);
+          gain.gain.setValueAtTime(0.24, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.connect(gain);
+          gain.connect(this.masterComp);
+          osc.start(now);
+          osc.stop(now + 0.17);
+        }
+
+        triggerSnare(now) {
+          if (!this.noiseBuffer) return;
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.noiseBuffer;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.value = 1800;
+          filter.Q.value = 1.2;
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.masterComp);
+          src.start(now);
+          src.stop(now + 0.12);
+        }
+
+        startMusicLoop() {
+          if (this.musicTimer) clearInterval(this.musicTimer);
+          const bassNotes = [55, 55, 65.41, 55, 73.42, 65.41, 82.41, 65.41];
+          const arpNotes = [220, 261.63, 329.63, 392.0, 329.63, 261.63, 440, 329.63];
+
+          this.musicTimer = setInterval(() => {
+            if (!this.initialized || !this.ctx || this.muted || !this.isPlaying) return;
+            const now = this.ctx.currentTime;
+            const step = this.musicStep % 8;
+            this.musicStep++;
+
+            const cutoff = Math.min(2200, 320 + (this.activeCombo - 1) * 190);
+            this.bassFilter.frequency.setTargetAtTime(cutoff, now, 0.04);
+
+            // Driving bass pulse
+            const bass = this.ctx.createOscillator();
+            const bEnv = this.ctx.createGain();
+            bass.type = "sawtooth";
+            bass.frequency.setValueAtTime(bassNotes[step], now);
+            bEnv.gain.setValueAtTime(0.001, now);
+            bEnv.gain.linearRampToValueAtTime(0.32, now + 0.015);
+            bEnv.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            bass.connect(bEnv);
+            bEnv.connect(this.bassFilter);
+            bass.start(now);
+            bass.stop(now + 0.2);
+
+            // Octave synth arp on odd steps or high combo
+            if (step % 2 === 1 || this.activeCombo >= 3) {
+              const arp = this.ctx.createOscillator();
+              const aEnv = this.ctx.createGain();
+              arp.type = "triangle";
+              arp.frequency.setValueAtTime(arpNotes[step], now);
+              aEnv.gain.setValueAtTime(0.001, now);
+              aEnv.gain.linearRampToValueAtTime(0.11, now + 0.01);
+              aEnv.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+              arp.connect(aEnv);
+              aEnv.connect(this.bassFilter);
+              arp.start(now);
+              arp.stop(now + 0.15);
+            }
+
+            // Four-on-the-floor kick & backbeat snare
+            if (step === 0 || step === 4) this.triggerKick(now);
+            if (step === 2 || step === 6) this.triggerSnare(now);
+          }, 225);
         }
 
         setMuted(muted) {
@@ -479,21 +1232,42 @@
           }
         }
 
-        updateEngine(speedRatio, accelerating, boosting, active) {
+        updateEngine(speedRatio, accelerating, boosting, active, combo = 1) {
+          this.isPlaying = active;
+          this.activeCombo = combo;
           if (!this.initialized || !this.ctx) return;
           const now = this.ctx.currentTime;
           if (this.muted || !active) {
             this.engineGain.gain.setTargetAtTime(0, now, 0.05);
             return;
           }
-          const baseFreq = 58 + speedRatio * 115 + (accelerating ? 26 : 0) + (boosting ? 45 : 0);
-          const filterFreq = 220 + speedRatio * 550 + (accelerating ? 280 : 0) + (boosting ? 400 : 0);
-          const targetGain = accelerating ? (boosting ? 0.085 : 0.065) : 0.025;
+          const baseFreq = 68 + speedRatio * 130 + (accelerating ? 28 : 0) + (boosting ? 50 : 0);
+          const filterFreq = 260 + speedRatio * 580 + (accelerating ? 260 : 0) + (boosting ? 420 : 0);
+          const targetGain = accelerating ? (boosting ? 0.075 : 0.055) : 0.02;
 
           this.engineOsc.frequency.setTargetAtTime(baseFreq, now, 0.05);
           this.engineSub.frequency.setTargetAtTime(baseFreq * 0.5, now, 0.05);
           this.engineFilter.frequency.setTargetAtTime(filterFreq, now, 0.06);
           this.engineGain.gain.setTargetAtTime(targetGain, now, 0.05);
+        }
+
+        playCheckpoint() {
+          if (!this.initialized || !this.ctx || this.muted) return;
+          const now = this.ctx.currentTime;
+          [587.33, 880, 1174.66].forEach((f, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = "sine";
+            const t = now + idx * 0.055;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.14, t + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+            osc.connect(gain);
+            gain.connect(this.masterComp);
+            osc.start(t);
+            osc.stop(t + 0.3);
+          });
         }
 
         playFlipChime(flipCount) {
@@ -502,41 +1276,97 @@
           const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
           const base = notes[Math.min(flipCount - 1, notes.length - 1)] || 523.25;
 
+          [base, base * 1.5].forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = idx === 0 ? "sine" : "triangle";
+            osc.frequency.setValueAtTime(freq, now);
+            osc.frequency.exponentialRampToValueAtTime(freq * 1.25, now + 0.14);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(idx === 0 ? 0.14 : 0.07, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+
+            osc.connect(gain);
+            gain.connect(this.masterComp);
+            osc.start(now);
+            osc.stop(now + 0.25);
+          });
+        }
+
+        playOrbPickup() {
+          if (!this.initialized || !this.ctx || this.muted) return;
+          const now = this.ctx.currentTime;
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
           osc.type = "sine";
-          osc.frequency.setValueAtTime(base, now);
-          osc.frequency.exponentialRampToValueAtTime(base * 1.5, now + 0.14);
-
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.exponentialRampToValueAtTime(1760, now + 0.1);
           gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.14, now + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-
+          gain.gain.linearRampToValueAtTime(0.11, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
           osc.connect(gain);
-          gain.connect(this.ctx.destination);
+          gain.connect(this.masterComp);
           osc.start(now);
-          osc.stop(now + 0.25);
+          osc.stop(now + 0.18);
         }
 
-        playBoostLanding(combo) {
+        playBoostPad() {
           if (!this.initialized || !this.ctx || this.muted) return;
           const now = this.ctx.currentTime;
-          const freqs = [440, 554.37, 659.25];
-          const mult = 1 + Math.min(combo, 6) * 0.06;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(920, now + 0.18);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.11, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(gain);
+          gain.connect(this.masterComp);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        }
+
+        playBoostLanding(combo, isPerfect) {
+          if (!this.initialized || !this.ctx || this.muted) return;
+          const now = this.ctx.currentTime;
+          const freqs = isPerfect ? [523.25, 659.25, 783.99, 987.77] : [440, 554.37, 659.25];
+          const mult = 1 + Math.min(combo, 6) * 0.05;
 
           freqs.forEach((f, idx) => {
             const osc = this.ctx.createOscillator();
             const gain = this.ctx.createGain();
             osc.type = "triangle";
-            const start = now + idx * 0.045;
+            const start = now + idx * 0.035;
             osc.frequency.setValueAtTime(f * mult, start);
             gain.gain.setValueAtTime(0.001, start);
             gain.gain.linearRampToValueAtTime(0.12, start + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.22);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.24);
             osc.connect(gain);
-            gain.connect(this.ctx.destination);
+            gain.connect(this.masterComp);
             osc.start(start);
-            osc.stop(start + 0.24);
+            osc.stop(start + 0.26);
+          });
+        }
+
+        playVictory() {
+          if (!this.initialized || !this.ctx || this.muted) return;
+          const now = this.ctx.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+          notes.forEach((f, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = "triangle";
+            const t = now + idx * 0.075;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.16, t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+            osc.connect(gain);
+            gain.connect(this.masterComp);
+            osc.start(t);
+            osc.stop(t + 0.45);
           });
         }
 
@@ -544,7 +1374,6 @@
           if (!this.initialized || !this.ctx || this.muted) return;
           const now = this.ctx.currentTime;
 
-          // Sub boom
           const boom = this.ctx.createOscillator();
           const boomGain = this.ctx.createGain();
           boom.type = "sawtooth";
@@ -553,33 +1382,29 @@
           boomGain.gain.setValueAtTime(0.24, now);
           boomGain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
           boom.connect(boomGain);
-          boomGain.connect(this.ctx.destination);
+          boomGain.connect(this.masterComp);
           boom.start(now);
           boom.stop(now + 0.5);
 
-          // Noise burst
-          const bufferSize = Math.floor(this.ctx.sampleRate * 0.45);
-          const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-          const data = buffer.getChannelData(0);
-          for (let i = 0; i < bufferSize; i++) {
-            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
+          if (this.noiseBuffer) {
+            const noise = this.ctx.createBufferSource();
+            noise.buffer = this.noiseBuffer;
+
+            const filter = this.ctx.createBiquadFilter();
+            filter.type = "lowpass";
+            filter.frequency.setValueAtTime(1400, now);
+            filter.frequency.exponentialRampToValueAtTime(160, now + 0.42);
+
+            const noiseGain = this.ctx.createGain();
+            noiseGain.gain.setValueAtTime(0.26, now);
+            noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+            noise.connect(filter);
+            filter.connect(noiseGain);
+            noiseGain.connect(this.masterComp);
+            noise.start(now);
+            noise.stop(now + 0.46);
           }
-          const noise = this.ctx.createBufferSource();
-          noise.buffer = buffer;
-
-          const filter = this.ctx.createBiquadFilter();
-          filter.type = "lowpass";
-          filter.frequency.setValueAtTime(1200, now);
-          filter.frequency.exponentialRampToValueAtTime(160, now + 0.42);
-
-          const noiseGain = this.ctx.createGain();
-          noiseGain.gain.setValueAtTime(0.28, now);
-          noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-
-          noise.connect(filter);
-          filter.connect(noiseGain);
-          noiseGain.connect(this.ctx.destination);
-          noise.start(now);
         }
       }
 
@@ -587,60 +1412,194 @@
 
       // --- Game Constants & State ---
       const GRAVITY = 1350;
-      const BASE_ACCEL = 860;
-      const MAX_SPEED = 740;
-      const BOOST_SPEED_BONUS = 240;
+      const BASE_ACCEL = 880;
+      const MAX_SPEED = 760;
+      const BOOST_SPEED_BONUS = 250;
       const FLIP_ACCEL = 28;
       const MAX_FLIP_SPEED = 7.4;
       const WHEEL_RADIUS = 13;
       const BIKE_CENTER_HEIGHT = 15;
+      const COMBO_DURATION = 4.5;
+      const COYOTE_TIME = 0.085;
+      const PX_PER_METER = 14;
 
       let width = 0;
       let height = 0;
       let dpr = 1;
 
       const state = {
-        phase: "start", // "start" | "playing" | "gameover"
+        mode: "endless", // "endless" | "campaign"
+        phase: "start",  // "start" | "playing" | "gameover" | "victory"
+        currentLevel: 1,
+        levelTargetMeters: 800,
+        finishX: null,
+        finishY: 120,
+        lastCheckpoint: null,
+        campaign: loadCampaign(),
         score: 0,
         distanceScore: 0,
         stuntScore: 0,
         combo: 1,
+        comboTimer: 0,
         maxCombo: 1,
         totalFlips: 0,
         highScore: loadHighScore(),
+        selectedThemeId: loadThemeId(),
         isInputHeld: false,
         gameOverTimestamp: 0,
         difficulty: 0,
         cameraX: 0,
         cameraY: 0,
+        cameraZoom: 1,
         shakeTime: 0,
         shakeStrength: 0,
         lastTime: 0,
-        stars: []
+        elapsed: 0,
+        stars: [],
+        mountains: []
       };
 
       const bike = {
-        x: 120,
+        x: 80,
         y: 0,
         vx: 0,
         vy: 0,
         angle: 0,
         angularVel: 0,
         grounded: true,
+        coyoteTimer: 0,
         airTime: 0,
         airRotation: 0,
         flipsThisJump: 0,
         boostTimer: 0,
         wheelSpin: 0,
+        suspOffset: 0,
+        suspVel: 0,
+        inLoop: null,
+        loopAngle: 0,
+        loopSpeed: 0,
         alive: true
       };
 
       let trackChunks = [];
+      let boostPads = [];
+      let energyOrbs = [];
+      let checkpoints = [];
+      let loops = [];
+      let nextCheckpointX = 0;
       let trackCursorX = 0;
       let trackCursorY = 0;
       let trail = [];
       let particles = [];
       let popups = [];
+      let activeRng = Math.random;
+
+      function getCurrentTheme() {
+        return BIKE_THEMES.find((t) => t.id === state.selectedThemeId) || BIKE_THEMES[0];
+      }
+
+      function getActiveBiome() {
+        if (state.mode === "campaign") {
+          return getBiomeForLevel(state.currentLevel);
+        }
+        return getBiomeForLevel(1);
+      }
+
+      function renderLevelGrid() {
+        levelGridEl.innerHTML = "";
+        campaignSummaryTextEl.textContent = `Unlocked: ${state.campaign.unlockedLevel} / 100`;
+        for (let lvl = 1; lvl <= 100; lvl++) {
+          const unlocked = lvl <= state.campaign.unlockedLevel;
+          const stars = state.campaign.stars[String(lvl)] || 0;
+          const cell = document.createElement("button");
+          cell.type = "button";
+          cell.className = "level-cell" +
+            (state.currentLevel === lvl ? " selected" : "") +
+            (!unlocked ? " locked" : "");
+
+          const numEl = document.createElement("span");
+          numEl.className = "level-num";
+          numEl.textContent = String(lvl);
+
+          const starsEl = document.createElement("span");
+          starsEl.className = "level-stars" + (stars === 0 ? " empty" : "");
+          if (!unlocked) {
+            starsEl.textContent = "🔒";
+          } else {
+            starsEl.textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
+          }
+
+          cell.appendChild(numEl);
+          cell.appendChild(starsEl);
+
+          if (unlocked) {
+            cell.addEventListener("click", (e) => {
+              e.stopPropagation();
+              state.currentLevel = lvl;
+              renderLevelGrid();
+              resetGame(false);
+            });
+          }
+          levelGridEl.appendChild(cell);
+        }
+      }
+
+      function renderThemePickers() {
+        [startThemeGridEl, overThemeGridEl].forEach((grid) => {
+          grid.innerHTML = "";
+          BIKE_THEMES.forEach((theme) => {
+            const unlocked = state.highScore >= theme.unlockScore;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "theme-btn" +
+              (state.selectedThemeId === theme.id ? " selected" : "") +
+              (!unlocked ? " locked" : "");
+
+            const swatch = document.createElement("span");
+            swatch.className = "theme-swatch";
+            swatch.style.background = `linear-gradient(135deg, ${theme.trim}, ${theme.wheel})`;
+            swatch.style.boxShadow = `0 0 8px ${theme.trim}`;
+
+            const meta = document.createElement("span");
+            meta.className = "theme-meta";
+            const nameEl = document.createElement("span");
+            nameEl.textContent = theme.name;
+            const subEl = document.createElement("span");
+            subEl.className = "theme-sub";
+            subEl.textContent = unlocked ? "Unlocked" : `Best ${theme.unlockScore}`;
+            meta.appendChild(nameEl);
+            meta.appendChild(subEl);
+
+            btn.appendChild(swatch);
+            btn.appendChild(meta);
+
+            if (unlocked) {
+              btn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                state.selectedThemeId = theme.id;
+                saveThemeId(theme.id);
+                renderThemePickers();
+                render();
+              });
+            }
+            grid.appendChild(btn);
+          });
+        });
+      }
+
+      function setMode(mode) {
+        state.mode = mode;
+        modeEndlessBtn.classList.toggle("active", mode === "endless");
+        modeCampaignBtn.classList.toggle("active", mode === "campaign");
+        levelSelectWrap.classList.toggle("hidden", mode !== "campaign");
+        startModeHintEl.textContent = mode === "campaign"
+          ? `Level ${state.currentLevel} • ${getBiomeForLevel(state.currentLevel).name} biome`
+          : "Endless procedural track with increasing speed and stunts.";
+        if (mode === "campaign") {
+          renderLevelGrid();
+        }
+        resetGame(false);
+      }
 
       function normalizeAngle(a) {
         while (a > Math.PI) a -= Math.PI * 2;
@@ -648,17 +1607,26 @@
         return a;
       }
 
-      function initStars() {
+      function initBackdrop() {
         state.stars = [];
-        for (let i = 0; i < 65; i++) {
+        for (let i = 0; i < 70; i++) {
           state.stars.push({
-            x: Math.random() * 2000,
-            y: Math.random() * 1000,
+            x: Math.random() * 2200,
+            y: Math.random() * 1100,
             size: Math.random() * 1.8 + 0.6,
-            parallax: Math.random() * 0.2 + 0.05,
-            hue: Math.random() > 0.5 ? "#00f5ff" : "#ff1e8e",
+            parallax: Math.random() * 0.16 + 0.04,
+            isSecondary: Math.random() > 0.5,
             alpha: Math.random() * 0.45 + 0.15
           });
+        }
+
+        state.mountains = [];
+        let mx = 0;
+        while (mx < 2800) {
+          const w = 140 + Math.random() * 180;
+          const h = 70 + Math.random() * 130;
+          state.mountains.push({ x: mx, w, h });
+          mx += w * 0.72;
         }
       }
 
@@ -676,31 +1644,8 @@
         render();
       }
 
-      // --- Procedural Track Generator ---
-      function addTrackChunk(points, colorType) {
-        trackChunks.push({ points, colorType });
-      }
-
-      function generateInitialTrack() {
-        trackChunks = [];
-        trackCursorX = -200;
-        trackCursorY = 120;
-
-        // Smooth starting runway
-        const startPts = [];
-        for (let x = -200; x <= 620; x += 40) {
-          startPts.push({ x, y: 120 });
-        }
-        trackCursorX = 620;
-        trackCursorY = 120;
-        addTrackChunk(startPts, "cyan");
-
-        while (trackCursorX < 3600) {
-          generateNextChunk();
-        }
-      }
-
-      function sampleCatmullRom(ctrl, samplesPerSeg = 12) {
+      // --- Catmull-Rom Spline Procedural Track Generator (Gentle Curves & Fair Gaps) ---
+      function sampleCatmullRom(ctrl, samplesPerSeg = 14) {
         if (ctrl.length < 2) return ctrl.slice();
         const out = [];
         for (let i = 0; i < ctrl.length - 1; i++) {
@@ -732,61 +1677,226 @@
         return out;
       }
 
+      function addTrackChunk(points, colorType, kind = "normal", moveAmp = 0, moveSpeed = 0, movePhase = 0) {
+        trackChunks.push({
+          points,
+          colorType,
+          kind, // "normal" | "moving"
+          moveAmp,
+          moveSpeed,
+          movePhase,
+          currentOffsetY: 0
+        });
+      }
+
+      function spawnOrbArc(startX, startY, gapWidth, peakHeight) {
+        const count = 3;
+        for (let i = 0; i < count; i++) {
+          const t = (i + 1) / (count + 1);
+          const ox = startX + gapWidth * t;
+          const oy = startY - Math.sin(t * Math.PI) * peakHeight - 44;
+          energyOrbs.push({
+            x: ox,
+            y: oy,
+            collected: false,
+            pulse: activeRng() * Math.PI * 2
+          });
+        }
+      }
+
+      function generateInitialTrack() {
+        trackChunks = [];
+        boostPads = [];
+        energyOrbs = [];
+        checkpoints = [];
+        loops = [];
+        state.lastCheckpoint = null;
+        nextCheckpointX = state.mode === "campaign"
+          ? Math.max(2800, ((state.levelTargetMeters * PX_PER_METER) / (state.levelTargetMeters > 1600 ? 4 : 3)))
+          : 5200;
+        trackCursorX = -200;
+        trackCursorY = 120;
+        state.finishX = null;
+
+        if (state.mode === "campaign") {
+          activeRng = createRng(state.currentLevel * 2654435761);
+          const t = (state.currentLevel - 1) / 99;
+          state.levelTargetMeters = Math.round(800 + t * 2700); // 800m -> 3,500m
+          state.difficulty = t;
+        } else {
+          activeRng = Math.random;
+          state.difficulty = 0;
+        }
+
+        const startPts = [];
+        for (let x = -200; x <= 620; x += 40) {
+          startPts.push({ x, y: 120 });
+        }
+        trackCursorX = 620;
+        trackCursorY = 120;
+        addTrackChunk(startPts, "primary", "normal");
+
+        if (state.mode === "campaign") {
+          const targetWorldX = 80 + state.levelTargetMeters * PX_PER_METER;
+          while (trackCursorX < targetWorldX - 420) {
+            generateNextChunk();
+          }
+          // Smooth finish runway + Neon Finish Archway
+          const finishPts = [];
+          const runStart = trackCursorX + (state.currentLevel > 10 ? 90 : 0);
+          const runEnd = Math.max(runStart + 650, targetWorldX + 450);
+          for (let fx = runStart; fx <= runEnd; fx += 50) {
+            finishPts.push({ x: fx, y: trackCursorY });
+          }
+          addTrackChunk(finishPts, "primary", "normal");
+          state.finishX = targetWorldX;
+          state.finishY = trackCursorY;
+          trackCursorX = runEnd;
+        } else {
+          while (trackCursorX < 3800) {
+            generateNextChunk();
+          }
+        }
+      }
+
       function generateNextChunk() {
         const diff = Math.min(1, state.difficulty);
-        const roll = Math.random();
+        const roll = activeRng();
         const ctrl = [];
         let x = trackCursorX;
         let y = trackCursorY;
 
-        // Decide if we place a gap before this chunk (after initial runway)
-        const hasGap = trackChunks.length > 1 && Math.random() < 0.42 + diff * 0.25;
+        // Obstacle progression rules in Campaign vs Endless
+        let allowGaps = true;
+        let allowBoostPads = true;
+        let allowMovingPlatforms = false;
+        let allowMegaRamps = false;
+
+        if (state.mode === "campaign") {
+          const lvl = state.currentLevel;
+          allowGaps = lvl >= 11;
+          allowBoostPads = lvl >= 31;
+          allowMovingPlatforms = lvl >= 61;
+          allowMegaRamps = lvl >= 61;
+        } else {
+          allowMovingPlatforms = diff > 0.45;
+          allowMegaRamps = diff > 0.35;
+        }
+
+        // Fair, jumpable gap sizing that stays level/balanced around y=100
+        const hasGap = allowGaps && trackChunks.length > 1 && activeRng() < (0.36 + diff * 0.22);
         if (hasGap) {
-          const gapWidth = 115 + Math.random() * (95 + diff * 130);
+          const gapStartX = x;
+          const gapStartY = y;
+          const gapWidth = 95 + activeRng() * (55 + diff * 60);
           x += gapWidth;
-          y += (Math.random() - 0.38) * (70 + diff * 60);
-          y = Math.max(-180, Math.min(260, y));
+          const pullToCenter = (100 - y) * 0.25;
+          y = Math.max(-120, Math.min(160, y + pullToCenter + (activeRng() - 0.5) * 32));
+
+          if (activeRng() < 0.65) {
+            spawnOrbArc(gapStartX, Math.min(gapStartY, y), gapWidth, 55 + activeRng() * 35);
+          }
         }
 
         ctrl.push({ x, y });
+        let chunkKind = "normal";
+        let moveAmp = 0;
+        let moveSpeed = 0;
+        let movePhase = 0;
 
-        if (roll < 0.34) {
-          // Smooth Catmull-Rom launch ramp with gentle entry
-          const len = 300 + Math.random() * 140;
-          const rampHeight = 95 + Math.random() * (65 + diff * 70);
-          ctrl.push({ x: x + len * 0.28, y: y - rampHeight * 0.06 });
-          ctrl.push({ x: x + len * 0.64, y: y - rampHeight * 0.38 });
-          ctrl.push({ x: x + len, y: y - rampHeight });
+        const allowLoops = state.mode === "endless" || state.currentLevel >= 5;
+        if (allowLoops && trackChunks.length >= 2 && (
+          (trackChunks.length === 3) || (roll > 0.72 && roll <= 0.84)
+        )) {
+          // Smooth flat entry/exit section with a full 360° Neon Loop-de-Loop
+          const len = 460;
+          const loopR = 128 + activeRng() * 24;
+          const cx = x + len * 0.5;
+          ctrl.push({ x: x + len * 0.5, y });
+          ctrl.push({ x: x + len, y });
+          loops.push({
+            cx,
+            cy: y - loopR,
+            entryY: y,
+            R: loopR,
+            completed: false
+          });
           x += len;
-          y -= rampHeight;
+        } else if (allowMovingPlatforms && roll > 0.84) {
+          // Vertically moving neon platform (Levels 61-100)
+          chunkKind = "moving";
+          const len = 300 + activeRng() * 110;
+          ctrl.push({ x: x + len * 0.5, y: y - 6 });
+          ctrl.push({ x: x + len, y });
+          moveAmp = 26 + activeRng() * 22;
+          moveSpeed = 1.8 + activeRng() * 1.1;
+          movePhase = activeRng() * Math.PI * 2;
+          x += len;
+        } else if (roll < 0.34) {
+          // Smooth gentle launch ramp
+          const len = 340 + activeRng() * 140;
+          const rampHeight = (allowMegaRamps ? 105 : 70) + activeRng() * (40 + diff * 45);
+          ctrl.push({ x: x + len * 0.35, y: y - rampHeight * 0.12 });
+          ctrl.push({ x: x + len * 0.7, y: y - rampHeight * 0.48 });
+          ctrl.push({ x: x + len, y: y - rampHeight });
+          if (allowBoostPads && activeRng() < 0.55) {
+            boostPads.push({ x: x + len * 0.25, triggered: false });
+          }
+          x += len;
+          y = Math.max(-160, y - rampHeight);
         } else if (roll < 0.68) {
-          // Smooth rolling neon hills
-          const len = 500 + Math.random() * 240;
-          const amp = 48 + Math.random() * (45 + diff * 50);
-          const hills = 1 + Math.floor(Math.random() * 2);
-          const nodes = hills * 2 + 2;
+          // Smooth upward-cresting rolling hills that stay level overall
+          const len = 540 + activeRng() * 220;
+          const amp = 22 + activeRng() * (18 + diff * 18);
+          const nodes = 4;
           for (let i = 1; i <= nodes; i++) {
             const t = i / nodes;
             const px = x + len * t;
-            const py = y + Math.sin(t * Math.PI * 2 * hills) * amp * Math.sin(t * Math.PI);
+            const py = y - Math.sin(t * Math.PI * 2) * amp;
             ctrl.push({ x: px, y: py });
+          }
+          if (allowBoostPads && activeRng() < 0.45) {
+            boostPads.push({ x: x + len * 0.5, triggered: false });
           }
           x += len;
         } else {
-          // Smooth downhill speed dip into upward kick
-          const len = 450 + Math.random() * 180;
-          const dip = 72 + Math.random() * (55 + diff * 50);
-          ctrl.push({ x: x + len * 0.25, y: y + dip * 0.65 });
-          ctrl.push({ x: x + len * 0.55, y: y + dip * 0.92 });
-          ctrl.push({ x: x + len * 0.82, y: y + dip * 0.25 });
-          ctrl.push({ x: x + len, y: y - 35 });
+          // Gentle speed valley with strong upward kick
+          const len = 480 + activeRng() * 180;
+          const dip = 26 + activeRng() * (18 + diff * 16);
+          ctrl.push({ x: x + len * 0.3, y: y + dip * 0.5 });
+          ctrl.push({ x: x + len * 0.62, y: y + dip * 0.35 });
+          ctrl.push({ x: x + len, y: y - 34 });
+          if (allowBoostPads) {
+            boostPads.push({ x: x + len * 0.55, triggered: false });
+          }
           x += len;
-          y -= 35;
+          y = Math.max(-140, y - 34);
         }
 
-        const pts = sampleCatmullRom(ctrl, 12);
-        const colorType = trackChunks.length % 2 === 0 ? "cyan" : "magenta";
-        addTrackChunk(pts, colorType);
+        const pts = sampleCatmullRom(ctrl, 14);
+        const colorType = chunkKind === "moving"
+          ? "moving"
+          : (trackChunks.length % 2 === 0 ? "primary" : "secondary");
+        addTrackChunk(pts, colorType, chunkKind, moveAmp, moveSpeed, movePhase);
+
+        // Place checkpoint safely on non-moving solid chunk before finish
+        const finishLimit = state.mode === "campaign" ? (80 + state.levelTargetMeters * PX_PER_METER - 1400) : Infinity;
+        if (chunkKind === "normal" && x >= nextCheckpointX && x < finishLimit) {
+          const midPt = pts[Math.floor(pts.length * 0.5)];
+          const surf = sampleChunkSurfaceAtX(trackChunks[trackChunks.length - 1], midPt.x);
+          checkpoints.push({
+            x: midPt.x,
+            y: surf ? surf.y : midPt.y,
+            angle: surf ? surf.segAngle : 0,
+            activated: false,
+            index: checkpoints.length + 1
+          });
+          const cpStep = state.mode === "campaign"
+            ? Math.max(2800, ((state.levelTargetMeters * PX_PER_METER) / (state.levelTargetMeters > 1600 ? 4 : 3)))
+            : 5200;
+          nextCheckpointX = midPt.x + cpStep;
+        }
+
         trackCursorX = x;
         trackCursorY = y;
       }
@@ -809,9 +1919,33 @@
         }
       }
 
+      function spawnFireworks(x, y) {
+        const biome = getActiveBiome();
+        const colors = [biome.primary, biome.secondary, "#ffffff", "#ffb703"];
+        for (let burst = 0; burst < 3; burst++) {
+          const bx = x + (burst - 1) * 90;
+          const by = y - 90 - burst * 35;
+          for (let i = 0; i < 34; i++) {
+            const angle = (i / 34) * Math.PI * 2 + Math.random() * 0.2;
+            const speed = 110 + Math.random() * 240;
+            particles.push({
+              x: bx,
+              y: by,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              life: 0.9 + Math.random() * 0.6,
+              maxLife: 1.5,
+              size: 2.2 + Math.random() * 2.8,
+              color: colors[(i + burst) % colors.length]
+            });
+          }
+        }
+      }
+
       function spawnCrashExplosion(x, y) {
-        const colors = ["#00f5ff", "#ff1e8e", "#ffffff", "#9d4edd"];
-        for (let i = 0; i < 72; i++) {
+        const theme = getCurrentTheme();
+        const colors = [theme.trim, theme.wheel, "#ffffff", "#9d4edd"];
+        for (let i = 0; i < 76; i++) {
           const angle = Math.random() * Math.PI * 2;
           const speed = 80 + Math.random() * 440;
           particles.push({
@@ -833,20 +1967,60 @@
           y,
           text,
           color,
-          life: 1.0,
-          maxLife: 1.0
+          life: 1.05,
+          maxLife: 1.05
         });
       }
 
       // --- Reset & Lifecycle ---
+      function respawnAtCheckpoint() {
+        const cp = state.lastCheckpoint;
+        if (!cp) {
+          resetGame(true);
+          return;
+        }
+        state.combo = 1;
+        state.comboTimer = 0;
+        state.shakeTime = 0;
+        const contact = findTrackContact(cp.x, cp.y);
+        const spawnY = contact ? contact.projY : cp.y;
+        const spawnAngle = contact ? contact.segAngle : cp.angle;
+        bike.x = cp.x;
+        bike.y = spawnY - BIKE_CENTER_HEIGHT;
+        bike.vx = 0;
+        bike.vy = 0;
+        bike.angle = spawnAngle;
+        bike.angularVel = 0;
+        bike.grounded = true;
+        bike.coyoteTimer = COYOTE_TIME;
+        bike.airTime = 0;
+        bike.airRotation = 0;
+        bike.flipsThisJump = 0;
+        bike.boostTimer = 0;
+        bike.suspOffset = 0;
+        bike.suspVel = 0;
+        bike.inLoop = null;
+        bike.loopAngle = 0;
+        bike.loopSpeed = 0;
+        bike.alive = true;
+        trail = [];
+        particles = [];
+        state.cameraX = bike.x - width * 0.28;
+        state.cameraY = bike.y - height * 0.6;
+        state.phase = "playing";
+        gameOverOverlay.classList.add("hidden");
+        updateHUD();
+      }
+
       function resetGame(autoStart = true) {
         state.score = 0;
         state.distanceScore = 0;
         state.stuntScore = 0;
         state.combo = 1;
+        state.comboTimer = 0;
         state.maxCombo = 1;
         state.totalFlips = 0;
-        state.difficulty = 0;
+        state.cameraZoom = 1;
         state.shakeTime = 0;
         state.shakeStrength = 0;
 
@@ -854,16 +2028,22 @@
 
         bike.x = 80;
         bike.y = 120 - BIKE_CENTER_HEIGHT;
-        bike.vx = 240;
+        bike.vx = 0;
         bike.vy = 0;
         bike.angle = 0;
         bike.angularVel = 0;
         bike.grounded = true;
+        bike.coyoteTimer = COYOTE_TIME;
         bike.airTime = 0;
         bike.airRotation = 0;
         bike.flipsThisJump = 0;
         bike.boostTimer = 0;
         bike.wheelSpin = 0;
+        bike.suspOffset = 0;
+        bike.suspVel = 0;
+        bike.inLoop = null;
+        bike.loopAngle = 0;
+        bike.loopSpeed = 0;
         bike.alive = true;
 
         trail = [];
@@ -871,15 +2051,53 @@
         popups = [];
 
         state.cameraX = bike.x - width * 0.28;
-        state.cameraY = bike.y - height * 0.56;
+        state.cameraY = bike.y - height * 0.6;
 
         updateHUD();
+        renderThemePickers();
 
         if (autoStart) {
           state.phase = "playing";
           startOverlay.classList.add("hidden");
           gameOverOverlay.classList.add("hidden");
+          levelCompleteOverlay.classList.add("hidden");
         }
+      }
+
+      function triggerVictory() {
+        if (state.phase === "victory") return;
+        state.phase = "victory";
+        state.isInputHeld = false;
+        audio.updateEngine(0, false, false, false, 1);
+        audio.playVictory();
+        spawnFireworks(state.finishX, state.finishY);
+
+        const starsEarned = state.totalFlips >= 4 ? 3 : (state.totalFlips >= 2 ? 2 : 1);
+        const lvlKey = String(state.currentLevel);
+        const prevStars = state.campaign.stars[lvlKey] || 0;
+        state.campaign.stars[lvlKey] = Math.max(prevStars, starsEarned);
+        if (state.currentLevel >= state.campaign.unlockedLevel && state.currentLevel < 100) {
+          state.campaign.unlockedLevel = state.currentLevel + 1;
+        }
+        saveCampaign(state.campaign);
+
+        if (state.score > state.highScore) {
+          state.highScore = state.score;
+          saveHighScore(state.highScore);
+        }
+
+        levelClearedBadgeEl.textContent = `Level ${state.currentLevel} Cleared!`;
+        victoryStarsEl.textContent = "★".repeat(starsEarned) + "☆".repeat(3 - starsEarned);
+        winScoreValEl.textContent = state.score.toLocaleString();
+        winFlipsValEl.textContent = String(state.totalFlips);
+        nextLevelBtn.style.display = state.currentLevel < 100 ? "block" : "none";
+
+        updateHUD();
+        setTimeout(() => {
+          if (state.phase === "victory") {
+            levelCompleteOverlay.classList.remove("hidden");
+          }
+        }, 650);
       }
 
       function triggerGameOver(reason) {
@@ -892,7 +2110,7 @@
         spawnCrashExplosion(bike.x, bike.y);
         state.shakeTime = 0.42;
         state.shakeStrength = 14;
-        audio.updateEngine(0, false, false, false);
+        audio.updateEngine(0, false, false, false, 1);
         audio.playCrash();
 
         const isNewRecord = state.score > state.highScore;
@@ -902,6 +2120,7 @@
         }
 
         updateHUD();
+        renderThemePickers();
 
         crashReasonEl.textContent = reason;
         finalScoreValEl.textContent = state.score.toLocaleString();
@@ -909,6 +2128,14 @@
         finalFlipsValEl.textContent = String(state.totalFlips);
         finalComboValEl.textContent = "x" + state.maxCombo;
         newRecordBadgeEl.classList.toggle("hidden", !isNewRecord);
+
+        if (state.lastCheckpoint) {
+          playAgainBtn.textContent = "Checkpoint";
+          fullRestartBtn.style.display = "inline-flex";
+        } else {
+          playAgainBtn.textContent = "Instant Restart";
+          fullRestartBtn.style.display = "none";
+        }
 
         setTimeout(() => {
           if (state.phase === "gameover") {
@@ -922,10 +2149,23 @@
         comboValEl.textContent = "x" + state.combo;
         highScoreValEl.textContent = state.highScore.toLocaleString();
         comboCardEl.classList.toggle("active", state.combo > 1);
+        const pct = state.combo > 1 ? Math.max(0, Math.min(100, (state.comboTimer / COMBO_DURATION) * 100)) : 0;
+        comboBarFillEl.style.width = pct + "%";
+
+        const isCampaign = state.mode === "campaign";
+        levelCardEl.classList.toggle("hidden", !isCampaign);
+        if (isCampaign) {
+          const meters = Math.min(state.levelTargetMeters, Math.max(0, Math.floor((bike.x - 80) / PX_PER_METER)));
+          const biome = getActiveBiome();
+          levelBiomeLabelEl.textContent = `Lvl ${state.currentLevel} • ${biome.name}`;
+          levelDistValEl.textContent = `${meters} / ${state.levelTargetMeters}m`;
+          levelBarFillEl.style.width = Math.min(100, (meters / state.levelTargetMeters) * 100) + "%";
+        }
       }
 
-      // --- Collision / Track Query ---
-      function sampleChunkSurfaceAtX(pts, x) {
+      // --- Dual-Wheel Surface Sampling & Contact ---
+      function sampleChunkSurfaceAtX(chunk, x) {
+        const pts = chunk.points;
         if (x < pts[0].x - 10 || x > pts[pts.length - 1].x + 10) return null;
         const clampedX = Math.max(pts[0].x, Math.min(pts[pts.length - 1].x, x));
         for (let i = 0; i < pts.length - 1; i++) {
@@ -936,7 +2176,7 @@
             const t = dx > 1e-4 ? (clampedX - p1.x) / dx : 0;
             return {
               x: clampedX,
-              y: p1.y + t * (p2.y - p1.y),
+              y: p1.y + t * (p2.y - p1.y) + chunk.currentOffsetY,
               segAngle: Math.atan2(p2.y - p1.y, dx)
             };
           }
@@ -949,29 +2189,28 @@
         let bestDist = Infinity;
 
         for (let c = 0; c < trackChunks.length; c++) {
-          const pts = trackChunks[c].points;
+          const chunk = trackChunks[c];
+          const pts = chunk.points;
           if (pts[pts.length - 1].x < x - 80 || pts[0].x > x + 80) continue;
 
-          const center = sampleChunkSurfaceAtX(pts, x);
+          const center = sampleChunkSurfaceAtX(chunk, x);
           if (!center) continue;
 
-          // Blend slope across a 28px wheelbase so suspension glides smoothly over joints
-          const rear = sampleChunkSurfaceAtX(pts, x - 14);
-          const front = sampleChunkSurfaceAtX(pts, x + 14);
-          const smoothAngle = (rear && front)
-            ? Math.atan2(front.y - rear.y, front.x - rear.x)
-            : center.segAngle;
+          const rear = sampleChunkSurfaceAtX(chunk, x - 18) || center;
+          const front = sampleChunkSurfaceAtX(chunk, x + 18) || center;
+          const smoothAngle = Math.atan2(front.y - rear.y, front.x - rear.x);
+          const avgY = (rear.y + center.y + front.y) / 3;
 
-          const dist = y - center.y;
+          const dist = y - avgY;
           const absDist = Math.abs(dist);
           if (absDist < bestDist) {
             bestDist = absDist;
             best = {
+              chunk,
               projX: center.x,
-              projY: center.y,
+              projY: avgY,
               dist,
-              segAngle: smoothAngle,
-              chunkColor: trackChunks[c].colorType
+              segAngle: Number.isFinite(smoothAngle) ? smoothAngle : center.segAngle
             };
           }
         }
@@ -992,8 +2231,18 @@
 
       // --- Physics Update ---
       function update(dt) {
+        state.elapsed += dt;
+
         if (state.shakeTime > 0) {
           state.shakeTime = Math.max(0, state.shakeTime - dt);
+        }
+
+        // Update moving platforms
+        for (let c = 0; c < trackChunks.length; c++) {
+          const chunk = trackChunks[c];
+          if (chunk.kind === "moving") {
+            chunk.currentOffsetY = Math.sin(state.elapsed * chunk.moveSpeed + chunk.movePhase) * chunk.moveAmp;
+          }
         }
 
         // Update particles
@@ -1014,21 +2263,110 @@
           if (pop.life <= 0) popups.splice(i, 1);
         }
 
+        for (let i = 0; i < energyOrbs.length; i++) {
+          energyOrbs[i].pulse += dt * 4.5;
+        }
+
         if (state.phase !== "playing" || !bike.alive) {
-          audio.updateEngine(0, false, false, false);
+          audio.updateEngine(0, false, false, false, 1);
           return;
         }
 
-        state.difficulty = Math.min(1, Math.max(0, (bike.x - 500) / 14000));
+        if (state.combo > 1) {
+          state.comboTimer -= dt;
+          if (state.comboTimer <= 0) {
+            state.combo = 1;
+            state.comboTimer = 0;
+          }
+        }
+
+        // Suspension spring-damper
+        const springForce = -140 * bike.suspOffset - 16 * bike.suspVel;
+        bike.suspVel += springForce * dt;
+        bike.suspOffset = Math.max(-7, Math.min(9, bike.suspOffset + bike.suspVel * dt));
+
+        if (state.mode === "endless") {
+          state.difficulty = Math.min(1, Math.max(0, (bike.x - 500) / 14000));
+        }
 
         if (bike.boostTimer > 0) {
           bike.boostTimer = Math.max(0, bike.boostTimer - dt);
         }
 
+        // Loop-de-Loop traversal physics
+        if (bike.inLoop) {
+          const lp = bike.inLoop;
+          if (state.isInputHeld) {
+            bike.loopSpeed = Math.min(840, bike.loopSpeed + 520 * dt);
+          } else {
+            bike.loopSpeed = Math.max(220, bike.loopSpeed - 160 * dt);
+          }
+          bike.loopAngle -= (bike.loopSpeed / lp.R) * dt;
+          const rBike = lp.R - BIKE_CENTER_HEIGHT;
+          bike.x = lp.cx + Math.cos(bike.loopAngle) * rBike;
+          bike.y = lp.cy + Math.sin(bike.loopAngle) * rBike;
+          bike.angle = bike.loopAngle - Math.PI / 2;
+          bike.vx = Math.cos(bike.angle) * bike.loopSpeed;
+          bike.vy = Math.sin(bike.angle) * bike.loopSpeed;
+          bike.wheelSpin += (bike.loopSpeed / WHEEL_RADIUS) * dt;
+
+          if (bike.loopAngle <= -Math.PI * 1.5) {
+            lp.completed = true;
+            bike.inLoop = null;
+            bike.x = lp.cx + 18;
+            bike.y = lp.entryY - BIKE_CENTER_HEIGHT;
+            bike.angle = 0;
+            bike.vx = bike.loopSpeed;
+            bike.vy = 0;
+            bike.grounded = true;
+
+            state.combo = Math.min(16, state.combo + 1);
+            state.comboTimer = COMBO_DURATION;
+            state.maxCombo = Math.max(state.maxCombo, state.combo);
+            const loopPts = 250 * state.combo;
+            state.stuntScore += loopPts;
+            bike.boostTimer = 1.15;
+            audio.playBoostLanding(state.combo, true);
+            spawnSparks(bike.x, lp.entryY, 24, getActiveBiome().primary, 1.1);
+            addPopup(bike.x, bike.y - 52, `LOOP +${loopPts}!`, "#39ff14");
+          }
+
+          trail.push({
+            x: bike.x - Math.cos(bike.angle) * 22,
+            y: bike.y - Math.sin(bike.angle) * 22,
+            boost: true
+          });
+          if (trail.length > 36) trail.shift();
+
+          state.distanceScore = Math.max(state.distanceScore, Math.floor((bike.x - 80) / PX_PER_METER));
+          state.score = state.distanceScore + state.stuntScore;
+          updateHUD();
+
+          state.cameraZoom += (0.86 - state.cameraZoom) * Math.min(1, dt * 3.5);
+          const targetCamX = bike.x - (width / state.cameraZoom) * 0.35;
+          const targetCamY = lp.cy - (height / state.cameraZoom) * 0.5;
+          state.cameraX += (targetCamX - state.cameraX) * Math.min(1, dt * 7);
+          state.cameraY += (targetCamY - state.cameraY) * Math.min(1, dt * 7);
+          audio.updateEngine(Math.min(1, bike.loopSpeed / MAX_SPEED), state.isInputHeld, true, true, state.combo);
+          return;
+        }
+
+        // Check Loop-de-Loop entry
+        for (let i = 0; i < loops.length; i++) {
+          const lp = loops[i];
+          if (!lp.completed && bike.grounded && Math.abs(bike.x - lp.cx) < 22 && Math.abs((bike.y + BIKE_CENTER_HEIGHT) - lp.entryY) < 28) {
+            bike.inLoop = lp;
+            bike.loopAngle = Math.PI / 2;
+            bike.loopSpeed = Math.max(480, Math.hypot(bike.vx, bike.vy) + 110);
+            audio.playBoostPad();
+            return;
+          }
+        }
+
         const currentMaxSpeed = MAX_SPEED + state.difficulty * 150 + (bike.boostTimer > 0 ? BOOST_SPEED_BONUS : 0);
-        const minCruiseSpeed = 210 + state.difficulty * 70;
 
         if (bike.grounded) {
+          bike.coyoteTimer = COYOTE_TIME;
           const contact = findTrackContact(bike.x, bike.y + BIKE_CENTER_HEIGHT);
           if (!contact || Math.abs(contact.dist) > 36) {
             bike.grounded = false;
@@ -1036,12 +2374,10 @@
             bike.airRotation = 0;
             bike.flipsThisJump = 0;
           } else {
-            // Smoothly follow track surface
             const targetAngle = contact.segAngle;
             const angleDiff = normalizeAngle(targetAngle - bike.angle);
 
-            // Launch if cresting a sharp downward drop at high speed
-            if (angleDiff > 0.42 && Math.hypot(bike.vx, bike.vy) > 440) {
+            if (angleDiff > 0.45 && Math.hypot(bike.vx, bike.vy) > 450) {
               bike.grounded = false;
               bike.airTime = 0;
               bike.airRotation = 0;
@@ -1053,85 +2389,161 @@
               let speed = Math.hypot(bike.vx, bike.vy);
               if (state.isInputHeld) {
                 speed += (BASE_ACCEL + (bike.boostTimer > 0 ? 420 : 0)) * dt;
+              } else if (bike.boostTimer > 0) {
+                speed += 220 * dt;
               } else {
-                speed -= 180 * dt;
+                speed -= 340 * dt;
               }
 
-              // Slope gravity influence
-              speed += Math.sin(targetAngle) * 320 * dt;
-              speed = Math.max(minCruiseSpeed, Math.min(currentMaxSpeed, speed));
+              speed += Math.sin(targetAngle) * 300 * dt;
+              speed = Math.max(0, Math.min(currentMaxSpeed, speed));
 
-              bike.vx = Math.cos(targetAngle) * speed;
-              bike.vy = Math.sin(targetAngle) * speed;
+              if (speed < 1 && !state.isInputHeld) {
+                bike.vx = 0;
+                bike.vy = 0;
+              } else {
+                bike.vx = Math.cos(targetAngle) * speed;
+                bike.vy = Math.sin(targetAngle) * speed;
+              }
               bike.y = contact.projY - BIKE_CENTER_HEIGHT;
             }
           }
         }
 
         if (!bike.grounded) {
+          if (bike.coyoteTimer > 0) bike.coyoteTimer = Math.max(0, bike.coyoteTimer - dt);
           bike.airTime += dt;
           bike.vy += GRAVITY * dt;
 
-          if (state.isInputHeld) {
+          // Only allow flip rotation when the bike has real jump clearance (preventing impossible small-hop flips)
+          const groundCheck = findTrackContact(bike.x, bike.y + BIKE_CENTER_HEIGHT);
+          const clearance = groundCheck ? (groundCheck.projY - (bike.y + BIKE_CENTER_HEIGHT)) : 999;
+          const canFlip = (clearance > 58 || bike.vy < -210) && bike.airTime > 0.08;
+
+          if (state.isInputHeld && (canFlip || Math.abs(normalizeAngle(bike.angle)) > 0.55)) {
             bike.angularVel -= FLIP_ACCEL * dt;
             if (bike.angularVel < -MAX_FLIP_SPEED) bike.angularVel = -MAX_FLIP_SPEED;
           } else {
-            bike.angularVel *= Math.pow(0.02, dt);
+            bike.angularVel *= Math.pow(0.015, dt);
+            // Gently keep bike level on small hops where a full flip isn't possible
+            if (!canFlip && Math.abs(normalizeAngle(bike.angle)) < 0.55) {
+              const targetAirAngle = Math.max(-0.35, Math.min(0.35, Math.atan2(bike.vy, Math.max(200, bike.vx)) * 0.45));
+              bike.angle += normalizeAngle(targetAirAngle - bike.angle) * Math.min(1, dt * 8);
+            }
           }
 
           const dAngle = bike.angularVel * dt;
           bike.angle += dAngle;
-          bike.airRotation += Math.abs(dAngle);
+          if (canFlip || Math.abs(bike.angularVel) > 1.2) {
+            bike.airRotation += Math.abs(dAngle);
+          }
 
-          // Check for completed 360° flip
           const completedFlips = Math.floor(bike.airRotation / (Math.PI * 2));
           if (completedFlips > bike.flipsThisJump) {
             bike.flipsThisJump = completedFlips;
             audio.playFlipChime(bike.flipsThisJump);
-            addPopup(bike.x, bike.y - 44, `${bike.flipsThisJump}x FLIP!`, "#ff1e8e");
-            spawnSparks(bike.x, bike.y, 12, "#ff1e8e", 0.75);
+            addPopup(bike.x, bike.y - 46, `${bike.flipsThisJump}x FLIP!`, getCurrentTheme().wheel);
+            spawnSparks(bike.x, bike.y, 12, getCurrentTheme().wheel, 0.75);
           }
         }
 
-        // Integrate position
         bike.x += bike.vx * dt;
         bike.y += bike.vy * dt;
         bike.wheelSpin += (Math.hypot(bike.vx, bike.vy) / WHEEL_RADIUS) * dt;
 
-        // Check landing from air
+        // Finish line check in Campaign mode
+        if (state.mode === "campaign" && state.finishX !== null && bike.x >= state.finishX) {
+          triggerVictory();
+          return;
+        }
+
+        // Checkpoints
+        for (let i = 0; i < checkpoints.length; i++) {
+          const cp = checkpoints[i];
+          if (!cp.activated && bike.x >= cp.x) {
+            cp.activated = true;
+            state.lastCheckpoint = cp;
+            audio.playCheckpoint();
+            spawnSparks(cp.x, cp.y - 30, 20, "#39ff14", 1);
+            addPopup(cp.x, cp.y - 68, `CHECKPOINT ${cp.index}!`, "#39ff14");
+          }
+        }
+
+        // Boost pads
+        for (let i = 0; i < boostPads.length; i++) {
+          const pad = boostPads[i];
+          if (!pad.triggered && Math.abs(bike.x - pad.x) < 34 && bike.grounded) {
+            pad.triggered = true;
+            bike.boostTimer = 1.25;
+            bike.vx = Math.min(currentMaxSpeed + BOOST_SPEED_BONUS, bike.vx + 220);
+            if (state.combo > 1) state.comboTimer = COMBO_DURATION;
+            audio.playBoostPad();
+            spawnSparks(bike.x, bike.y + 10, 18, getActiveBiome().primary, 1.1);
+            addPopup(bike.x, bike.y - 44, "TURBO PAD!", getActiveBiome().primary);
+          }
+        }
+
+        // Energy orbs
+        for (let i = 0; i < energyOrbs.length; i++) {
+          const orb = energyOrbs[i];
+          if (!orb.collected && Math.hypot(bike.x - orb.x, bike.y - orb.y) < 34) {
+            orb.collected = true;
+            const orbPts = 50 * state.combo;
+            state.stuntScore += orbPts;
+            if (state.combo > 1) state.comboTimer = COMBO_DURATION;
+            audio.playOrbPickup();
+            spawnSparks(orb.x, orb.y, 14, getActiveBiome().primary, 0.85);
+            addPopup(orb.x, orb.y - 24, `+${orbPts}`, getActiveBiome().primary);
+          }
+        }
+
+        // Landing check
         if (!bike.grounded && bike.vy > -40) {
           const contact = findTrackContact(bike.x, bike.y + BIKE_CENTER_HEIGHT);
-          if (contact && contact.dist >= -8 && contact.dist <= 26) {
+          if (contact && contact.dist >= -8 && contact.dist <= 28) {
             const landingDiff = Math.abs(normalizeAngle(bike.angle - contact.segAngle));
-            if (landingDiff > Math.PI * 0.46) {
+            if (landingDiff > Math.PI * 0.48) {
               triggerGameOver("You landed upside down.");
               return;
             }
 
-            // Clean landing!
+            bike.suspOffset = Math.min(7.5, Math.max(2, bike.vy * 0.011));
             bike.grounded = true;
             bike.y = contact.projY - BIKE_CENTER_HEIGHT;
             bike.angle = contact.segAngle;
             bike.angularVel = 0;
 
-            const sparkColor = bike.flipsThisJump > 0 ? "#ff1e8e" : "#00f5ff";
-            spawnSparks(contact.projX, contact.projY, bike.flipsThisJump > 0 ? 22 : 9, sparkColor, 1);
+            const isNearMiss = landingDiff > 0.9;
+            const isPerfect = landingDiff < 0.19 && bike.flipsThisJump > 0;
+            const theme = getCurrentTheme();
+
+            if (isNearMiss) {
+              spawnSparks(contact.projX, contact.projY, 24, "#ffb703", 1.15);
+              bike.vx *= 0.86;
+              addPopup(bike.x, bike.y - 46, "CLOSE SAVE!", "#ffb703");
+            } else {
+              spawnSparks(contact.projX, contact.projY, bike.flipsThisJump > 0 ? 24 : 9, theme.trim, 1);
+            }
 
             if (bike.flipsThisJump > 0) {
-              state.combo = Math.min(12, state.combo + bike.flipsThisJump);
+              const comboGain = isPerfect ? bike.flipsThisJump * 2 : bike.flipsThisJump;
+              state.combo = Math.min(16, state.combo + comboGain);
+              state.comboTimer = COMBO_DURATION;
               state.maxCombo = Math.max(state.maxCombo, state.combo);
               state.totalFlips += bike.flipsThisJump;
 
-              const pts = 100 * bike.flipsThisJump * state.combo;
+              const pts = (isPerfect ? 200 : 100) * bike.flipsThisJump * state.combo;
               state.stuntScore += pts;
-              bike.boostTimer = 1.15;
-              bike.vx = Math.min(currentMaxSpeed + BOOST_SPEED_BONUS, bike.vx + 160);
+              bike.boostTimer = isPerfect ? 1.45 : 1.1;
+              bike.vx = Math.min(currentMaxSpeed + BOOST_SPEED_BONUS, bike.vx + (isPerfect ? 220 : 150));
 
-              audio.playBoostLanding(state.combo);
-              addPopup(bike.x, bike.y - 52, `+${pts} BOOST!`, "#00f5ff");
-            } else if (bike.airTime > 0.45) {
-              // Reset combo only if jumping without flipping? Keeping combo rewarding feels great, or decay gently:
-              state.combo = 1;
+              audio.playBoostLanding(state.combo, isPerfect);
+              addPopup(
+                bike.x,
+                bike.y - 54,
+                isPerfect ? `PERFECT +${pts}!` : `+${pts} BOOST!`,
+                isPerfect ? "#39ff14" : theme.trim
+              );
             }
             bike.flipsThisJump = 0;
             bike.airRotation = 0;
@@ -1145,51 +2557,97 @@
           return;
         }
 
-        // Generate ahead & prune behind
-        while (trackCursorX < bike.x + width + 1800) {
-          generateNextChunk();
-        }
-        while (trackChunks.length > 4 && trackChunks[0].points[trackChunks[0].points.length - 1].x < bike.x - 1000) {
-          trackChunks.shift();
+        // Endless track streaming (preserve track chunks from the active checkpoint onward)
+        if (state.mode === "endless") {
+          while (trackCursorX < bike.x + width * 1.4 + 1800) {
+            generateNextChunk();
+          }
+          const keepFromX = state.lastCheckpoint
+            ? Math.min(bike.x - 1000, state.lastCheckpoint.x - 600)
+            : bike.x - 1000;
+          while (trackChunks.length > 4 && trackChunks[0].points[trackChunks[0].points.length - 1].x < keepFromX) {
+            trackChunks.shift();
+          }
+          boostPads = boostPads.filter((p) => p.x > keepFromX);
+          energyOrbs = energyOrbs.filter((o) => !o.collected && o.x > keepFromX);
+          loops = loops.filter((l) => l.cx + l.R > keepFromX);
         }
 
-        // Trail update
         trail.push({
-          x: bike.x - Math.cos(bike.angle) * 16,
-          y: bike.y - Math.sin(bike.angle) * 16,
+          x: bike.x - Math.cos(bike.angle) * 22,
+          y: bike.y - Math.sin(bike.angle) * 22,
           boost: bike.boostTimer > 0
         });
-        if (trail.length > 34) trail.shift();
+        if (trail.length > 36) trail.shift();
 
-        // Score update
-        state.distanceScore = Math.max(state.distanceScore, Math.floor((bike.x - 80) / 16));
+        state.distanceScore = Math.max(state.distanceScore, Math.floor((bike.x - 80) / PX_PER_METER));
         state.score = state.distanceScore + state.stuntScore;
         updateHUD();
 
-        // Camera follow
-        const targetCamX = bike.x - width * 0.28 + Math.min(110, bike.vx * 0.14);
-        const targetCamY = bike.y - height * 0.56;
+        const speedNorm = Math.min(1, Math.hypot(bike.vx, bike.vy) / 950);
+        const airZoom = bike.grounded ? 0 : Math.min(0.12, bike.airTime * 0.08);
+        const targetZoom = Math.max(0.76, 1.0 - speedNorm * 0.14 - airZoom);
+        state.cameraZoom += (targetZoom - state.cameraZoom) * Math.min(1, dt * 3.5);
+
+        const targetCamX = bike.x - (width / state.cameraZoom) * 0.28 + Math.min(110, bike.vx * 0.14);
+        const targetCamY = bike.y - (height / state.cameraZoom) * 0.56;
         state.cameraX += (targetCamX - state.cameraX) * Math.min(1, dt * 8.5);
         state.cameraY += (targetCamY - state.cameraY) * Math.min(1, dt * 5.5);
 
-        // Engine audio
         const speedRatio = Math.min(1, Math.hypot(bike.vx, bike.vy) / MAX_SPEED);
-        audio.updateEngine(speedRatio, state.isInputHeld, bike.boostTimer > 0, true);
+        audio.updateEngine(speedRatio, state.isInputHeld, bike.boostTimer > 0, true, state.combo);
       }
 
       // --- Rendering ---
       function render() {
+        const theme = getCurrentTheme();
+        const biome = getActiveBiome();
+        const rainbowColor = `hsl(${Math.floor((state.elapsed * 90) % 360)}, 100%, 65%)`;
+        const biomePrimary = biome.rainbow ? rainbowColor : biome.primary;
+        const biomeSecondary = biome.rainbow ? "#ffffff" : biome.secondary;
+
         ctx.save();
-        ctx.fillStyle = "#05050b";
+        ctx.fillStyle = biome.bgTop;
         ctx.fillRect(0, 0, width, height);
 
-        // Background gradient glow
         const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
-        bgGrad.addColorStop(0, "#05050b");
-        bgGrad.addColorStop(0.65, "#0a071b");
-        bgGrad.addColorStop(1, "#120824");
+        bgGrad.addColorStop(0, biome.bgTop);
+        bgGrad.addColorStop(0.62, biome.bgMid);
+        bgGrad.addColorStop(1, biome.bgBot);
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, width, height);
+
+        // Distant retro horizon sun
+        const sunX = width * 0.72;
+        const sunY = height * 0.42;
+        const sunR = Math.min(width, height) * 0.13;
+        const sunGrad = ctx.createLinearGradient(sunX, sunY - sunR, sunX, sunY + sunR);
+        sunGrad.addColorStop(0, biome.sunTop);
+        sunGrad.addColorStop(1, "rgba(0, 0, 0, 0.02)");
+        ctx.fillStyle = sunGrad;
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Parallax wireframe mountains
+        ctx.save();
+        ctx.strokeStyle = biome.mountainStroke;
+        ctx.fillStyle = "rgba(8, 6, 20, 0.65)";
+        ctx.lineWidth = 1.4;
+        const mWrap = 2400;
+        const mBaseY = height * 0.72;
+        for (let i = 0; i < state.mountains.length; i++) {
+          const m = state.mountains[i];
+          const mx = ((m.x - state.cameraX * 0.08) % mWrap + mWrap) % mWrap - 200;
+          ctx.beginPath();
+          ctx.moveTo(mx, mBaseY);
+          ctx.lineTo(mx + m.w * 0.5, mBaseY - m.h);
+          ctx.lineTo(mx + m.w, mBaseY);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
 
         // Parallax stars
         for (let i = 0; i < state.stars.length; i++) {
@@ -1197,15 +2655,15 @@
           const sx = ((s.x - state.cameraX * s.parallax) % width + width) % width;
           const sy = ((s.y - state.cameraY * s.parallax * 0.5) % height + height) % height;
           ctx.globalAlpha = s.alpha;
-          ctx.fillStyle = s.hue;
+          ctx.fillStyle = s.isSecondary ? biomeSecondary : biomePrimary;
           ctx.beginPath();
           ctx.arc(sx, sy, s.size, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.globalAlpha = 1;
 
-        // Subtle perspective grid lines
-        ctx.strokeStyle = "rgba(0, 245, 255, 0.045)";
+        // Perspective grid lines
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.035)";
         ctx.lineWidth = 1;
         const gridSpacing = 90;
         const offsetX = ((-state.cameraX * 0.35) % gridSpacing + gridSpacing) % gridSpacing;
@@ -1221,7 +2679,7 @@
         }
         ctx.stroke();
 
-        // Camera transform + screen shake
+        // Camera zoom + transform + screen shake
         let shakeX = 0;
         let shakeY = 0;
         if (state.shakeTime > 0) {
@@ -1230,30 +2688,36 @@
           shakeY = (Math.random() - 0.5) * mag * 2;
         }
 
+        ctx.save();
+        ctx.scale(state.cameraZoom, state.cameraZoom);
         ctx.translate(-state.cameraX + shakeX, -state.cameraY + shakeY);
 
-        // Draw Track
+        const viewLeft = state.cameraX - 150;
+        const viewRight = state.cameraX + width / state.cameraZoom + 150;
+
+        // Draw Track Chunks
         for (let c = 0; c < trackChunks.length; c++) {
           const chunk = trackChunks[c];
           const pts = chunk.points;
-          if (pts[pts.length - 1].x < state.cameraX - 100 || pts[0].x > state.cameraX + width + 100) continue;
+          if (pts[pts.length - 1].x < viewLeft || pts[0].x > viewRight) continue;
 
-          const neonColor = chunk.colorType === "cyan" ? "#00f5ff" : "#ff1e8e";
+          const oy = chunk.currentOffsetY;
+          let neonColor = biomePrimary;
+          if (chunk.colorType === "secondary") neonColor = biomeSecondary;
+          if (chunk.colorType === "moving") neonColor = "#ffb703";
 
-          // Subtle platform drop shadow/fill
+          ctx.save();
           ctx.beginPath();
-          ctx.moveTo(pts[0].x, pts[0].y);
+          ctx.moveTo(pts[0].x, pts[0].y + oy);
           for (let i = 1; i < pts.length; i++) {
-            ctx.lineTo(pts[i].x, pts[i].y);
+            ctx.lineTo(pts[i].x, pts[i].y + oy);
           }
-          ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y + 40);
-          ctx.lineTo(pts[0].x, pts[0].y + 40);
+          ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y + oy + 40);
+          ctx.lineTo(pts[0].x, pts[0].y + oy + 40);
           ctx.closePath();
-          ctx.fillStyle = chunk.colorType === "cyan" ? "rgba(0, 245, 255, 0.05)" : "rgba(255, 30, 142, 0.05)";
+          ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
           ctx.fill();
 
-          // Outer glow
-          ctx.save();
           ctx.lineCap = "round";
           ctx.lineJoin = "round";
           ctx.shadowColor = neonColor;
@@ -1261,17 +2725,152 @@
           ctx.strokeStyle = neonColor;
           ctx.lineWidth = 6;
           ctx.beginPath();
-          ctx.moveTo(pts[0].x, pts[0].y);
+          ctx.moveTo(pts[0].x, pts[0].y + oy);
           for (let i = 1; i < pts.length; i++) {
-            ctx.lineTo(pts[i].x, pts[i].y);
+            ctx.lineTo(pts[i].x, pts[i].y + oy);
           }
           ctx.stroke();
 
-          // Crisp inner core
           ctx.shadowBlur = 0;
           ctx.strokeStyle = "#ffffff";
           ctx.lineWidth = 2;
           ctx.stroke();
+          ctx.restore();
+        }
+
+        // Draw Neon Loop-de-Loops
+        for (let i = 0; i < loops.length; i++) {
+          const lp = loops[i];
+          if (lp.cx + lp.R < viewLeft - 80 || lp.cx - lp.R > viewRight + 80) continue;
+          const loopColor = lp.completed ? "#39ff14" : biomeSecondary;
+          ctx.save();
+          ctx.shadowColor = loopColor;
+          ctx.shadowBlur = 20;
+          ctx.strokeStyle = loopColor;
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.arc(lp.cx, lp.cy, lp.R, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Subtle directional chevron at top of loop
+          ctx.strokeStyle = loopColor;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(lp.cx + 8, lp.cy - lp.R + 12);
+          ctx.lineTo(lp.cx - 4, lp.cy - lp.R + 18);
+          ctx.lineTo(lp.cx + 8, lp.cy - lp.R + 24);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Draw Checkpoints
+        for (let i = 0; i < checkpoints.length; i++) {
+          const cp = checkpoints[i];
+          if (cp.x < viewLeft - 60 || cp.x > viewRight + 60) continue;
+          const cpColor = cp.activated ? "#39ff14" : biomeSecondary;
+          ctx.save();
+          ctx.translate(cp.x, cp.y);
+          ctx.shadowColor = cpColor;
+          ctx.shadowBlur = 16;
+          ctx.strokeStyle = cpColor;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, -82);
+          ctx.stroke();
+
+          ctx.fillStyle = cp.activated ? "#39ff14" : "rgba(10, 12, 26, 0.9)";
+          ctx.beginPath();
+          ctx.moveTo(0, -82);
+          ctx.lineTo(28, -68);
+          ctx.lineTo(0, -54);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.shadowBlur = 0;
+          ctx.font = "800 11px Inter, sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "center";
+          ctx.fillText(`CP ${cp.index}`, 0, -92);
+          ctx.restore();
+        }
+
+        // Draw Neon Finish Archway in Campaign mode
+        if (state.mode === "campaign" && state.finishX !== null && state.finishX >= viewLeft - 120 && state.finishX <= viewRight + 120) {
+          ctx.save();
+          const fx = state.finishX;
+          const fy = state.finishY;
+          ctx.shadowColor = biomePrimary;
+          ctx.shadowBlur = 24;
+          ctx.strokeStyle = biomePrimary;
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.moveTo(fx, fy);
+          ctx.lineTo(fx, fy - 170);
+          ctx.arc(fx + 35, fy - 170, 35, Math.PI, 0, false);
+          ctx.lineTo(fx + 70, fy);
+          ctx.stroke();
+
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.font = "900 16px Inter, sans-serif";
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "center";
+          ctx.fillText("FINISH", fx + 35, fy - 135);
+          ctx.restore();
+        }
+
+        // Draw Boost Pads
+        for (let i = 0; i < boostPads.length; i++) {
+          const pad = boostPads[i];
+          if (pad.x < viewLeft || pad.x > viewRight) continue;
+          const surf = findTrackContact(pad.x, bike.y + 40);
+          if (!surf) continue;
+          ctx.save();
+          ctx.translate(pad.x, surf.projY - 3);
+          ctx.rotate(surf.segAngle);
+          ctx.shadowColor = biomePrimary;
+          ctx.shadowBlur = 14;
+          ctx.strokeStyle = biomePrimary;
+          ctx.lineWidth = 3;
+          for (let k = -1; k <= 1; k++) {
+            const ox = k * 11;
+            ctx.beginPath();
+            ctx.moveTo(ox - 5, -6);
+            ctx.lineTo(ox + 3, 0);
+            ctx.lineTo(ox - 5, 6);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // Draw Energy Orbs
+        for (let i = 0; i < energyOrbs.length; i++) {
+          const orb = energyOrbs[i];
+          if (orb.collected || orb.x < viewLeft || orb.x > viewRight) continue;
+          const r = 9 + Math.sin(orb.pulse) * 1.8;
+          ctx.save();
+          ctx.shadowColor = biomePrimary;
+          ctx.shadowBlur = 16;
+          ctx.strokeStyle = biomePrimary;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(orb.x, orb.y, r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(orb.x, orb.y, 4, 0, Math.PI * 2);
+          ctx.fill();
           ctx.restore();
         }
 
@@ -1281,24 +2880,23 @@
             const t0 = trail[i - 1];
             const t1 = trail[i];
             const ratio = i / trail.length;
-            ctx.strokeStyle = t1.boost
-              ? `rgba(255, 30, 142, ${ratio * 0.85})`
-              : `rgba(0, 245, 255, ${ratio * 0.65})`;
-            ctx.lineWidth = ratio * (t1.boost ? 7 : 4.5);
+            ctx.strokeStyle = t1.boost ? theme.boost : theme.trim;
+            ctx.globalAlpha = ratio * (t1.boost ? 0.85 : 0.6);
+            ctx.lineWidth = ratio * (t1.boost ? 7.5 : 4.5);
             ctx.lineCap = "round";
             ctx.beginPath();
             ctx.moveTo(t0.x, t0.y);
             ctx.lineTo(t1.x, t1.y);
             ctx.stroke();
           }
+          ctx.globalAlpha = 1;
         }
 
-        // Draw Bike
         if (bike.alive) {
-          drawBike();
+          drawBike(theme);
         }
 
-        // Draw Particles
+        // Particles
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
           const alpha = Math.max(0, p.life / p.maxLife);
@@ -1313,7 +2911,7 @@
           ctx.restore();
         }
 
-        // Draw Floating Popups
+        // Floating Popups
         for (let i = 0; i < popups.length; i++) {
           const pop = popups[i];
           const alpha = Math.max(0, pop.life / pop.maxLife);
@@ -1329,25 +2927,46 @@
         }
 
         ctx.restore();
+
+        // High-speed edge speed lines
+        const speed = Math.hypot(bike.vx, bike.vy);
+        if (state.phase === "playing" && (bike.boostTimer > 0 || speed > 620)) {
+          const intensity = bike.boostTimer > 0 ? 0.28 : 0.14;
+          ctx.save();
+          ctx.strokeStyle = bike.boostTimer > 0 ? theme.boost : theme.trim;
+          ctx.globalAlpha = intensity;
+          ctx.lineWidth = 1.5;
+          for (let i = 0; i < 8; i++) {
+            const ly = ((i * 137 + performance.now() * 0.2) % height);
+            const len = 60 + (i % 3) * 45;
+            const lx = width - ((performance.now() * 1.6 + i * 240) % (width + 120));
+            ctx.beginPath();
+            ctx.moveTo(lx, ly);
+            ctx.lineTo(lx + len, ly);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        ctx.restore();
       }
 
-      function drawBike() {
+      function drawBike(theme) {
         ctx.save();
         ctx.translate(bike.x, bike.y);
         ctx.rotate(bike.angle);
 
         const isBoosting = bike.boostTimer > 0;
-        const trimColor = isBoosting ? "#ff1e8e" : "#00f5ff";
-        const wheelGlow = isBoosting ? "#00f5ff" : "#ff1e8e";
+        const trimColor = isBoosting ? theme.boost : theme.trim;
+        const wheelGlow = isBoosting ? theme.trim : theme.wheel;
+        const bodyDrop = bike.suspOffset;
 
-        // Rear jet exhaust flame when accelerating or boosting
         if (state.isInputHeld || isBoosting) {
-          const flameLen = isBoosting ? 34 + Math.random() * 16 : 16 + Math.random() * 10;
+          const flameLen = isBoosting ? 36 + Math.random() * 16 : 16 + Math.random() * 10;
           ctx.save();
+          ctx.translate(0, bodyDrop * 0.6);
           ctx.shadowColor = trimColor;
           ctx.shadowBlur = 18;
-
-          // Outer plasma cone
           ctx.fillStyle = trimColor;
           ctx.beginPath();
           ctx.moveTo(-24, -4);
@@ -1356,7 +2975,6 @@
           ctx.closePath();
           ctx.fill();
 
-          // White-hot inner core
           ctx.shadowBlur = 0;
           ctx.fillStyle = "#ffffff";
           ctx.beginPath();
@@ -1368,19 +2986,16 @@
           ctx.restore();
         }
 
-        // Hubless neon wheels
         const wheelPositions = [-18, 19];
         wheelPositions.forEach((wx) => {
           ctx.save();
           ctx.translate(wx, 4);
 
-          // Dark hubless interior
           ctx.fillStyle = "rgba(6, 8, 18, 0.92)";
           ctx.beginPath();
           ctx.arc(0, 0, WHEEL_RADIUS - 1, 0, Math.PI * 2);
           ctx.fill();
 
-          // Thick glowing outer tire ring
           ctx.shadowColor = wheelGlow;
           ctx.shadowBlur = 14;
           ctx.strokeStyle = wheelGlow;
@@ -1389,7 +3004,6 @@
           ctx.arc(0, 0, WHEEL_RADIUS, 0, Math.PI * 2);
           ctx.stroke();
 
-          // Inner glowing rim
           ctx.shadowBlur = 6;
           ctx.strokeStyle = "#ffffff";
           ctx.lineWidth = 1.4;
@@ -1397,7 +3011,6 @@
           ctx.arc(0, 0, WHEEL_RADIUS - 4.5, 0, Math.PI * 2);
           ctx.stroke();
 
-          // Rotating energy arcs inside the hubless rim
           ctx.rotate(bike.wheelSpin);
           ctx.shadowBlur = 0;
           ctx.strokeStyle = trimColor;
@@ -1408,11 +3021,12 @@
           ctx.beginPath();
           ctx.arc(0, 0, WHEEL_RADIUS - 7, Math.PI + 0.2, Math.PI + 1.3);
           ctx.stroke();
-
           ctx.restore();
         });
 
-        // Aggressive low-slung futuristic chassis (solid dark-tinted body + neon trim)
+        ctx.save();
+        ctx.translate(0, bodyDrop);
+
         ctx.save();
         ctx.shadowColor = trimColor;
         ctx.shadowBlur = 14;
@@ -1422,22 +3036,21 @@
         ctx.lineJoin = "round";
 
         ctx.beginPath();
-        ctx.moveTo(-25, -6);   // Sharp raised tail tip
-        ctx.lineTo(-10, -8);   // Seat scoop
-        ctx.lineTo(3, -12);    // Tank crest
-        ctx.lineTo(15, -13);   // Front fairing top
-        ctx.lineTo(25, -4);    // Sharp nose cone
-        ctx.lineTo(19, 4);     // Front fork cowling
-        ctx.lineTo(7, 7);      // Low belly pan front
-        ctx.lineTo(-11, 7);    // Low belly pan rear
-        ctx.lineTo(-22, 0);    // Rear swingarm / exhaust housing
+        ctx.moveTo(-25, -6);
+        ctx.lineTo(-10, -8);
+        ctx.lineTo(3, -12);
+        ctx.lineTo(15, -13);
+        ctx.lineTo(25, -4);
+        ctx.lineTo(19, 4);
+        ctx.lineTo(7, 7);
+        ctx.lineTo(-11, 7);
+        ctx.lineTo(-22, 0);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
 
-        // Angled glowing windshield / front fairing accent
         ctx.shadowBlur = 8;
-        ctx.fillStyle = isBoosting ? "rgba(255, 30, 142, 0.35)" : "rgba(0, 245, 255, 0.3)";
+        ctx.fillStyle = isBoosting ? "rgba(255, 30, 142, 0.35)" : "rgba(0, 245, 255, 0.28)";
         ctx.beginPath();
         ctx.moveTo(8, -11.5);
         ctx.lineTo(15.5, -12.5);
@@ -1446,7 +3059,6 @@
         ctx.closePath();
         ctx.fill();
 
-        // Crisp white neon body crease
         ctx.shadowBlur = 0;
         ctx.strokeStyle = "rgba(255, 255, 255, 0.75)";
         ctx.lineWidth = 1.1;
@@ -1457,9 +3069,7 @@
         ctx.stroke();
         ctx.restore();
 
-        // Leaning neon rider silhouette
         ctx.save();
-        // Rider body & tucked legs
         ctx.fillStyle = "#0c1022";
         ctx.strokeStyle = trimColor;
         ctx.lineWidth = 2;
@@ -1468,7 +3078,6 @@
         ctx.shadowColor = trimColor;
         ctx.shadowBlur = 10;
 
-        // Torso leaning forward over tank
         ctx.beginPath();
         ctx.moveTo(-10, -8);
         ctx.lineTo(-2, -19);
@@ -1478,20 +3087,17 @@
         ctx.fill();
         ctx.stroke();
 
-        // Arm reaching to clip-on handlebars
         ctx.beginPath();
         ctx.moveTo(5, -17);
         ctx.lineTo(12, -12);
         ctx.stroke();
 
-        // Bent leg tucked on rearset
         ctx.beginPath();
         ctx.moveTo(-6, -8);
         ctx.lineTo(0, -2);
         ctx.lineTo(-5, 3);
         ctx.stroke();
 
-        // Aerodynamic helmet + glowing visor
         ctx.fillStyle = "#0a0d1c";
         ctx.beginPath();
         ctx.ellipse(9, -22, 6, 4.8, 0.25, 0, Math.PI * 2);
@@ -1507,6 +3113,7 @@
         ctx.stroke();
         ctx.restore();
 
+        ctx.restore();
         ctx.restore();
       }
 
@@ -1538,6 +3145,12 @@
             setInputHeld(true);
           } else if (state.phase === "gameover") {
             if (performance.now() - state.gameOverTimestamp > 380) {
+              if (state.lastCheckpoint) respawnAtCheckpoint();
+              else resetGame(true);
+            }
+          } else if (state.phase === "victory") {
+            if (state.currentLevel < 100) {
+              state.currentLevel++;
               resetGame(true);
             }
           } else {
@@ -1576,7 +3189,51 @@
         muteBtn.classList.toggle("muted", nextMuted);
         muteIconEl.textContent = nextMuted ? "🔇" : "🔊";
         muteTextEl.textContent = nextMuted ? "Muted" : "Sound";
+        saveMutedPref(nextMuted);
       }
+
+      function openStartMenu() {
+        state.phase = "start";
+        state.isInputHeld = false;
+        audio.updateEngine(0, false, false, false, 1);
+        gameOverOverlay.classList.add("hidden");
+        levelCompleteOverlay.classList.add("hidden");
+        if (state.mode === "campaign") renderLevelGrid();
+        renderThemePickers();
+        startOverlay.classList.remove("hidden");
+        resetGame(false);
+      }
+
+      modeEndlessBtn.addEventListener("click", () => setMode("endless"));
+      modeCampaignBtn.addEventListener("click", () => setMode("campaign"));
+
+      menuBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openStartMenu();
+      });
+
+      overMenuBtn.addEventListener("click", () => openStartMenu());
+
+      winLevelsBtn.addEventListener("click", () => {
+        state.mode = "campaign";
+        modeEndlessBtn.classList.remove("active");
+        modeCampaignBtn.classList.add("active");
+        levelSelectWrap.classList.remove("hidden");
+        openStartMenu();
+      });
+
+      winReplayBtn.addEventListener("click", () => {
+        audio.init();
+        resetGame(true);
+      });
+
+      nextLevelBtn.addEventListener("click", () => {
+        audio.init();
+        if (state.currentLevel < 100) {
+          state.currentLevel++;
+        }
+        resetGame(true);
+      });
 
       muteBtn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -1594,17 +3251,71 @@
         resetGame(true);
       });
 
-      playAgainBtn.addEventListener("click", () => {
+      fullRestartBtn.addEventListener("click", () => {
         audio.init();
         resetGame(true);
       });
 
+      playAgainBtn.addEventListener("click", () => {
+        audio.init();
+        if (state.lastCheckpoint) respawnAtCheckpoint();
+        else resetGame(true);
+      });
+
       window.addEventListener("resize", resizeCanvas);
 
+      exportSaveBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const blob = new Blob([JSON.stringify(buildSavePayload(), null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "neon-rider-save.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        saveStatusTextEl.textContent = "Save file downloaded";
+      });
+
+      importSaveBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        importSaveInput.click();
+      });
+
+      importSaveInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || "{}"));
+            if (applySavePayload(parsed)) {
+              syncProgressToDeviceDB();
+              saveStatusTextEl.textContent = "Save imported!";
+            } else {
+              saveStatusTextEl.textContent = "Invalid save file";
+            }
+          } catch {
+            saveStatusTextEl.textContent = "Invalid save file";
+          }
+        };
+        reader.readAsText(file);
+        importSaveInput.value = "";
+      });
+
       window.onload = () => {
-        initStars();
+        initBackdrop();
+        const savedMute = loadMutedPref();
+        if (savedMute) {
+          audio.setMuted(true);
+          muteBtn.classList.add("muted");
+          muteIconEl.textContent = "🔇";
+          muteTextEl.textContent = "Muted";
+        }
         resizeCanvas();
         resetGame(false);
+        hydrateFromDeviceDB();
         state.cameraX = bike.x - width * 0.28;
         state.cameraY = bike.y - height * 0.62;
         render();
